@@ -107,12 +107,12 @@ jobs:
       - name: The readable PDF carries its recorded bytes and required text
         run: |
           set -euo pipefail
-          test "$(sha256sum paper/main.pdf | cut -d' ' -f1)" = "b282f51fa5f61be6b2c0ad1e31d277e47e995777f4f711483f0855309bc21db2"
-          test "$(sha256sum paper/main.tex | cut -d' ' -f1)" = "0386ba0bb4dd1cfa8faa7e6365068f7b6b29a7588f78853ebaff777cd4ab1a83"
-          test "$(sha256sum paper/refs.bib | cut -d' ' -f1)" = "88135fcefc591a4114c340a5a5a69ab43bbc05313daf91109c9f6e4ffe654981"
+          test "$(sha256sum paper/main.pdf | cut -d' ' -f1)" = "af9fc81f03d2fabcf89fb8f08f9b8163ac8a3aa3c9ce5e71be7168a3260a19c2"
+          test "$(sha256sum paper/main.tex | cut -d' ' -f1)" = "4461a165bdecc1561b5635db792a8aa1120262b11e6b726b00e756c08cb1f287"
+          test "$(sha256sum paper/refs.bib | cut -d' ' -f1)" = "d0db26001f93618514c667a46537467c2f59ccb3c0c747b1ff824df3254a2ceb"
           test "$(sha256sum replay/replay.py | cut -d' ' -f1)" = "572106bc3bd377ab5453e506696557220b5fcf1668c21927d8eb70146b304072"
           pdfinfo paper/main.pdf > info.txt
-          grep -qE '^Pages:[[:space:]]+17$' info.txt
+          grep -qE '^Pages:[[:space:]]+18$' info.txt
           grep -qF 'Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197' info.txt
           pdftotext paper/main.pdf main.txt
           if grep -nE '—|D:/|C:/|/scratch/|ceiling-20261118|MASSIVE|FISHER-PAPER|\blane\b|claude|RESERVED' main.txt; then exit 1; fi

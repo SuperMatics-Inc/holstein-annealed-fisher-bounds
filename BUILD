@@ -15,11 +15,10 @@ From the repository root, with Git and Python on PATH:
   (cd "$work/tree" && SOURCE_DATE_EPOCH=1795996800 D:/dev/tools/tectonic/tectonic.exe -X compile paper/main.tex --keep-logs --outdir "$work/out")
   cmp "$work/tree/paper/main.pdf" "$work/out/main.pdf"
 
-The tracked PDF was copied from a clean archive build of the source checkpoint
-7ca0487042c92e37c1e1fcf3f120510f64a7f8cf. The final archive rebuild uses the same inputs.
-Archived preprint: 13 pages. Local revision: 17 pages, 254157 bytes,
-SHA-256 b282f51fa5f61be6b2c0ad1e31d277e47e995777f4f711483f0855309bc21db2.
+The tracked PDF uses only the checked-in TeX, bibliography and vector figures.
+Archived preprint: 13 pages. Local revision: 18 pages, 262677 bytes,
+SHA-256 af9fc81f03d2fabcf89fb8f08f9b8163ac8a3aa3c9ce5e71be7168a3260a19c2.
 
-All pages were rendered at 2x and visually inspected. No unresolved references,
-overfull boxes, badness 10000, or duplicate PDF destinations. The log reports a
+All pages were rendered at 2x and visually inspected. No unresolved references
+or citations, overfull boxes, badness 10000, or duplicate PDF destinations. The build reports a
 Fontconfig environment message and underfull boxes (maximum badness 1642).

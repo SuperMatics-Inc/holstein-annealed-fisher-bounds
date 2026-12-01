@@ -84,7 +84,7 @@ def proof_route():
     ax.text(5, 2.45, "Why this does not yet give a ceiling for the full pair structure factor",
             ha="center", va="center", fontsize=10, fontweight="bold", color=VERMILION)
     notes = [
-        (0.42, "Second derivative", "clean 2D metal:\n" + r"weighted norm squared $\sim \tau^{-2}$"),
+        (0.42, "Second derivative", "clean 2D metal, uniform shift:\n" + r"weighted squared norm $\Theta(\tau^{-2})$"),
         (3.74, "Reweighting", "synthetic two-point measure:\n" + r"covariance can grow as $V(\Omega/\tau)^2$"),
         (7.08, "Dressed response", "static comparison\nremains open"),
     ]

@@ -6,10 +6,15 @@ Slow Holstein phonons raise the question of whether singlet pair correlations mu
 
 | Result | Conditions | Status | Location |
 |---|---|---|---|
-| Static and finite-frequency Fisher bounds | Finite graphs; finite-frequency bound requires $U_0\le0$ | proved | Theorems S1 and S2 |
-| Normalized-minor Ward bound and annealed one-contraction estimate | Pure Holstein model, $U_0=0$ | proved | Theorems W2 and C1 |
-| Second-derivative and covariance obstructions | Clean 2D metal; synthetic mixture only | proved | Appendix: obstructions |
-| Frequency-linear ceiling for $k_B T_{\mathrm{pair}}$ | Uniform in volume and chemical potential as $\Omega\downarrow0$ | open | Section: limits |
+| Static and finite-frequency Fisher bounds | Finite simple graph; $U>0$, $\tau>0$, $t\ge0$, $\mu\in\mathbb{R}$; S1 allows any $U_0$ and either ensemble; S2 requires $\Omega>0$ and $U_0\le0$ | proved | Theorems S1 and S2 |
+| Normalized-minor Ward and one-contraction bounds | Pure Holstein, $U_0=0$; W2 covers every static field and direction; C1 additionally requires $t,\Omega>0$ and averages under $p_0$ | proved | Theorems W2 and C1 |
+| Second-derivative and covariance obstructions | O1: clean square torus, $t>0$, $\mu\in(-4t,4t)$, $b_0=0$, smooth density of states, $L\gg t/\tau$; O2: synthetic equal-weight mixture (or narrow smoothing) with differing pair weights and slopes, not established for $p_0$ | proved | Appendix: obstructions |
+| Dressed-versus-static response comparison | Dynamic phonons may alter the electronic spectrum; a comparison bound is open | open | Remark O3 |
+| Coupling-independent closure argument | Conditional on expected, unproved finite-$T$ pairing at intermediate or strong coupling | conditional | Remark O3 |
+| Frequency-linear ceiling for $k_B T_{\mathrm{pair}}$ | Target uniform in volume and chemical potential as $\Omega\downarrow0$ | open | Section: limits |
+![Exact evaluation of the proved first-order bound, not experimental or simulated data](paper/figures/pair_bounds.png)
+
+The curve evaluates the bound in Theorem 5.1 over the displayed frequency-to-temperature range; it is not a measured structure factor.
 
 Research record: [Annealed Fisher bounds, normalized-minor Ward identity, and obstructions to one-contraction pairing ceilings in the Holstein model](https://supermatics.io/research/holstein-annealed-fisher-bounds).
 
@@ -22,12 +27,13 @@ Source: <https://github.com/SuperMatics-Inc/holstein-annealed-fisher-bounds>
 
 ## What this deposit is
 
-This repository carries the preprint `paper/main.pdf` (13 pages) and the complete replay supplement for
-it. The paper is an intermediate, finite-volume methodological result. It is not a pairing ceiling: it
-proves no frequency-linear bound on the singlet pair-decay temperature of the Holstein model, and it does
-not close that open step. The frequency-linear upper bound `k_B T_pair <= C(t,U) Omega` of the spinful
-Holstein model, uniformly in volume and chemical potential as `Omega -> 0`, remains open, and the paper
-says so in its abstract.
+This repository carries a working-tree readable revision of `paper/main.pdf` and the complete replay
+supplement for it. The revision is local and unpublished: it is not the byte-identical artifact identified
+by the Paper DOI above. The paper remains an intermediate, finite-volume methodological result. It is
+not a pairing ceiling: it proves no frequency-linear bound on the singlet pair-decay temperature of the
+Holstein model, and it does not close that open step. The frequency-linear upper bound
+`k_B T_pair <= C(t,U) Omega` of the spinful Holstein model, uniformly in volume and chemical potential
+as `Omega -> 0`, remains open, and the paper says so in its abstract.
 
 What the paper does establish, for every finite graph and all parameters:
 
@@ -60,18 +66,20 @@ perturbation without providing a physical counterexample to a linear ceiling.
 MANIFEST.sha256          SHA-256 of every other file in this tree
 CITATION.cff             citation metadata for the preprint and this supplement
 LICENSE                  Apache License 2.0
-paper/main.pdf           the reviewed manuscript, released unmodified
-paper/main.tex           LaTeX source of that manuscript
+paper/main.pdf           rebuilt readable revision; local, not a new DOI deposit
+paper/main.tex           readable manuscript and proof appendices
+paper/figures/           source and assets for the explanatory figures
 paper/refs.bib           bibliography
-replay/replay.py         the standalone verification program
+replay/replay.py         standalone verification program
 replay/README.md         what the program verifies and how to run it
 replay/MANIFEST.sha256   SHA-256 of replay.py and replay/README.md, pinned since review
+CHANGES-READABLE.md      scope and build evidence for this local revision
 ```
 
-`paper/main.pdf` is the reviewed artifact and is released byte for byte; its SHA-256 digest is
-`0845717f4f10349b7d592e1d79f5a78a589ea386a987433863c41cd1630c289c`. Continuous integration verifies
-those bytes, the text they carry and the replay program; it does not rebuild the PDF from `main.tex`, so
-the deposit is exactly the reviewed document.
+The Paper DOI above continues to identify the previous public release; this local readable revision is not
+a new DOI deposit. CI will verify this working-tree revision's PDF bytes and extracted text, as well as the
+replay program. The supplied PDF is rebuilt from `paper/main.tex` and is not represented as byte-identical
+to the prior released artifact.
 
 ## Replay
 

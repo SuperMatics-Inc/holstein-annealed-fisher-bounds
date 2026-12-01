@@ -55,26 +55,27 @@ Can slow lattice vibrations force electron pair correlations to disappear below 
 
 Can the pair correlations of electrons in the spinful Holstein model persist to temperatures proportional to the phonon frequency as the lattice vibrations become slow? A uniform answer would clarify how lattice dynamics constrain pairing across large systems. This paper does not answer that question. It proves intermediate bounds for the static phonon mode and for the first correction from time-dependent phonons, then identifies specific obstacles to turning those bounds into a ceiling on the full pairing scale.
 
-The main result is about one correction at a fixed static field, averaged over the static-field distribution. In the pure Holstein model, this average is at most $C_1^{\mathrm{phys}}(\Omega/\tau)^2$, where $\tau=\kB T$ and $C_1^{\mathrm{phys}}=1/24+\zeta(3)/(8\pi^3)$. Separate Fisher-information bounds control the expected response to changes in the static field; a normalized pair-minor identity controls its first derivative without a $\tau^{-1}$ loss. These estimates hold at the scopes stated below, but they do not control the full interacting pair structure factor.
+For the Fisher, Ward, and one-contraction results, $\Lambda$ is a finite simple graph, $U>0$, $\tau>0$, $t\ge0$, and $\mu\in\R$ unless a row states a stricter condition. The table gives the additional hypotheses and the scope of each obstruction.
 
 \begin{table}[tbp]
 \centering
 \small
-\caption{Results at a glance. The status labels are those used in the paper.}
+\caption{Results at a glance. Status labels are those used in the paper.}
 \label{tab:results-glance}
 \begingroup
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{p{0.28\linewidth}p{0.335\linewidth}p{0.115\linewidth}p{0.17\linewidth}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\centering\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}}
 \hline
-Result & Conditions in short words & Status & Location \\
+Result & Additional conditions or scope & Status & Location \\
 \hline
-Static and finite-frequency Fisher bounds & Finite graphs; finite-frequency case requires $U_0\le0$ & proved & Theorems~\ref{thm:S1}, \ref{thm:S2} \\
-Normalized-minor Ward bound & Pure Holstein model, $U_0=0$ & proved & Theorem~\ref{thm:W2} \\
-Annealed one-contraction estimate & Static-field average, $U_0=0$ & proved & Theorem~\ref{thm:C1} \\
-Second-derivative norm and covariance obstructions & Clean 2D metal; synthetic mixture only & proved & Appendix~\ref{app:obstructions} \\
-Dressed-versus-static response comparison & Dynamic phonons may alter the electronic spectrum & open & Remark~\ref{rem:O3} \\
-Coupling-independent closure argument & Assumes expected, unproved finite-$T$ pairing & conditional & Remark~\ref{rem:O3} \\
-Frequency-linear ceiling for $\Tpair$ & Uniform in volume and chemical potential as $\Omega\downarrow0$ & open & Section~\ref{sec:limits} \\
+Static-mode Fisher identity & Any $U_0\in\R$; grand-canonical or fixed $N=0,\ldots,2V$ & proved & Theorem~\ref{thm:S1} \\
+Finite-frequency conditional Fisher bound & $\Omega>0$, $U_0\le0$; grand-canonical compressibility and fixed-$N$ direction result as stated & proved & Theorem~\ref{thm:S2} \\
+Normalized-minor Ward bound & $U_0=0$; pointwise for every static field and direction, with averages under $p_0$ & proved & Theorem~\ref{thm:W2} \\
+Annealed one-contraction estimate & $U_0=0$, $t,\Omega>0$; static-field average under $p_0$, for $s\in[0,1]$ & proved & Theorem~\ref{thm:C1} \\
+Second-derivative and covariance obstructions & O1: clean square torus, $t>0$, $\mu\in(-4t,4t)$, $b_0=0$, smooth density of states at zero, $L\gg t/\tau$; O2: synthetic equal-weight two-phase mixture (or narrow smoothing) compatible with Theorem~\ref{thm:S1}, with unequal pair weights and dynamic slopes, not established for $p_0$ & proved & Appendix~\ref{app:obstructions} \\
+Dressed-versus-static response comparison & Dynamic phonons may alter the electronic spectrum; no comparison bound is proved & open & Remark~\ref{rem:O3} \\
+Coupling-independent closure argument & Conditional on expected, unproved finite-$T$ pairing at intermediate or strong coupling & conditional & Remark~\ref{rem:O3} \\
+Frequency-linear ceiling for $\Tpair$ & Target $\kB\Tpair\le C(t,U)\Omega$ (possibly with logarithmic factors), uniform in volume and $\mu$ as $\Omega\downarrow0$ & open & Section~\ref{sec:limits} \\
 \hline
 \end{tabular}
 \endgroup

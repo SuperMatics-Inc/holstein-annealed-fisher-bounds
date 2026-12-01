@@ -113,10 +113,6 @@ def one_contraction_bound():
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.legend(frameon=False, loc="upper left")
-    ax.text(0.99, 0.04,
-            "Formula evaluation only; not a measured or simulated structure factor",
-            transform=ax.transAxes, ha="right", va="bottom", fontsize=8,
-            color=INK)
     fig.tight_layout()
     save_both(fig, "pair_bounds")
 

@@ -1,4 +1,16 @@
 # Annealed Fisher bounds, normalized-minor Ward identity, and obstructions to one-contraction pairing ceilings in the Holstein model
+
+Slow Holstein phonons raise the question of whether singlet pair correlations must decay below a temperature proportional to the phonon frequency. This preprint does not prove that frequency-linear ceiling; the step remains open. For finite graphs, it proves annealed Fisher bounds and an exact first-order correction bound in the pure Holstein model, and it identifies three limits to extending that estimate. These results concern mathematical model correlators and do not establish a superconducting transition.
+
+![Schematic of the proved first-order route and the open closure step](paper/figures/holstein_setup.png)
+
+| Result | Conditions | Status | Location |
+|---|---|---|---|
+| Static and finite-frequency Fisher bounds | Finite graphs; finite-frequency bound requires $U_0\le0$ | proved | Theorems S1 and S2 |
+| Normalized-minor Ward bound and annealed one-contraction estimate | Pure Holstein model, $U_0=0$ | proved | Theorems W2 and C1 |
+| Second-derivative and covariance obstructions | Clean 2D metal; synthetic mixture only | proved | Appendix: obstructions |
+| Frequency-linear ceiling for $k_B T_{\mathrm{pair}}$ | Uniform in volume and chemical potential as $\Omega\downarrow0$ | open | Section: limits |
+
 Research record: [Annealed Fisher bounds, normalized-minor Ward identity, and obstructions to one-contraction pairing ceilings in the Holstein model](https://supermatics.io/research/holstein-annealed-fisher-bounds).
 
 Davis Rens, SuperMatics Inc. ([ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)).

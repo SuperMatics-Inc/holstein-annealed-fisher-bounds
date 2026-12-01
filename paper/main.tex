@@ -47,7 +47,7 @@ SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5
 \maketitle
 
 \begin{abstract}
-Can the singlet pair-decay temperature $\Tpair$ of the spinful Holstein model on a finite graph be bounded linearly in the phonon frequency $\Omega$ at fixed hopping $t$ and static attraction $U = F^2/K$ as $\Omega \downarrow 0$? That linear step remains open, and this preprint does not close it. Instead, we develop an annealed Fisher-information approach for the zero-Matsubara phonon mode and pinpoint the exact point where the first-order theory succeeds and the second-order closure stops. First, integration by parts on the static-mode marginal and on the exact interacting finite-$\Omega$ conditional marginal (for any Hubbard coupling $U_0 \le 0$) gives the full $V \times V$ matrix Fisher bound $\E[\chi^{\mathrm{eff}}] \preceq U^{-1} I_V$ without any small-hopping cutoff, graph ball-growth hypothesis, or pointwise convexity assumption; in the grand-canonical ensemble at $U_0 = 0$ this controls the expected near-Fermi spectral weight by $2\cosh^2(a/2)\tau/U$, whereas in fixed-particle-number sectors the uniform-shift compressibility vanishes identically while local diagonal entries remain bounded by $U^{-1}$. Second, we prove a Hilbert-Schmidt weighted Fisher inequality and combine it with a Daletskii-Krein spectral Ward identity for the normalized pair-minor matrix $Q_b = (I+e^{-\beta h_b})^{-1}$ to show that $\tau \|\partial_v Q_b\|_{\HS}^2 \le \frac{1}{8} v^T \chi_b v$ uniformly in $b, v, \tau, t, \mu$, eliminating the $\tau^{-1}$ derivative loss present for unnormalized minors. Third, we prove an exact annealed one-contraction bound $\E_0[|\Delta S^{(1)}(b_0)|] \le C_1^{\phys} (\Omega/\tau)^2$ with $C_1^{\phys} = \frac{1}{24} + \frac{\zeta(3)}{8\pi^3} \in [0.0465126, 0.0465128]$ and zero logarithmic factors. Finally, we exhibit three sharp obstructions that block extending this one-contraction bound into a closed global inequality for the interacting structure factor $S_\Omega$: a $\Theta(\tau^{-2})$ second-derivative blowup in clean two-dimensional metals, an extensive $\Theta(V(\Omega/\tau)^2)$ coexistence covariance under static-to-dynamic measure reweighting, and the mismatch between conditional and bare static compressibilities combined with $(t,U)$-blindness of a single bare contraction. We also assess metallic charge-density-wave domain walls near coexistence, showing why they defeat unresummed annealed perturbation without providing a physical counterexample to a linear ceiling.
+Can slow lattice vibrations force electron pair correlations to disappear below a temperature proportional to the phonon frequency? That frequency-linear ceiling remains open, and this preprint does not establish it. We prove finite-graph bounds on the response to the static phonon field and to the first correction from time-dependent phonons; an additional finite-frequency Fisher bound holds when the optional Hubbard coupling is nonpositive. In the pure Holstein model, averaging over the static field bounds the first dynamic correction by $C_1^{\mathrm{phys}}(\Omega/\tau)^2$, where $\tau=\kB T$ and $C_1^{\mathrm{phys}}=1/24+\zeta(3)/(8\pi^3)$. A normalized pair-minor identity controls the required first derivative without a temperature-dependent loss, but these estimates do not bound the full interacting pair structure factor. We identify three mathematical obstacles to extending the first-order estimate to a frequency-linear ceiling. Metallic charge-density-wave domain walls near coexistence show a limit of the unresummed annealed method, not a physical counterexample. These results concern model correlators on finite graphs and do not establish a superconducting transition.
 \end{abstract}
 
 \section{Overview}
@@ -62,7 +62,9 @@ The main result is about one correction at a fixed static field, averaged over t
 \small
 \caption{Results at a glance. The status labels are those used in the paper.}
 \label{tab:results-glance}
-\begin{tabular}{p{0.32\linewidth}p{0.34\linewidth}p{0.12\linewidth}p{0.20\linewidth}}
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.28\linewidth}p{0.335\linewidth}p{0.115\linewidth}p{0.17\linewidth}}
 \hline
 Result & Conditions in short words & Status & Location \\
 \hline
@@ -75,14 +77,15 @@ Coupling-independent closure argument & Assumes expected, unproved finite-$T$ pa
 Frequency-linear ceiling for $\Tpair$ & Uniform in volume and chemical potential as $\Omega\downarrow0$ & open & Section~\ref{sec:limits} \\
 \hline
 \end{tabular}
+\endgroup
 \end{table}
 
 The figure sketches the route and where it stops. The proof uses the static ensemble to bound the first-order correction; the second-order derivative and the change from static to interacting response prevent the present estimates from closing a bound for the full structure factor. Neither obstruction proves that every possible route must fail.
 
-\begin{figure}[tbp]
+\begin{figure}[!tb]
 \centering
 \includegraphics[width=0.98\linewidth]{figures/holstein_setup.pdf}
-\caption{Proof route and its limits. The static-mode Fisher estimate and the normalized-minor Ward identity control the averaged first-order correction. The paper also identifies a second-derivative divergence and a possible extensive covariance under reweighting; the comparison between static and dressed response remains open. These are mathematical bounds and obstructions, not a measured pairing temperature. Source: the bounds and discussion in \texttt{paper/main.tex}, Theorems~\ref{thm:S1}, \ref{thm:S2}, \ref{thm:W2}, \ref{thm:C1}, Proposition~\ref{prop:O1}, Proposition~\ref{prop:O2}, and Remark~\ref{rem:O3}.}
+\caption{Argument schematic and its limits. The static-mode Fisher estimate and normalized-minor Ward identity control the averaged first-order correction. The clean-metal second-derivative divergence and synthetic-mixture covariance obstruct this attempted closure; comparison with the dressed response remains open. These results do not prove that every route fails. Source: Theorems~\ref{thm:S1}, \ref{thm:S2}, \ref{thm:W2}, \ref{thm:C1}, Propositions~\ref{prop:O1}, \ref{prop:O2}, and Remark~\ref{rem:O3} in \texttt{paper/main.tex}.}
 \label{fig:proof-route}
 \end{figure}
 
@@ -319,10 +322,10 @@ and hence
 
 \noindent\emph{Proof is in Appendix~\ref{app:proofs}.}
 
-\begin{figure}[tbp]
+\begin{figure}[!tb]
 \centering
 \includegraphics[width=0.80\linewidth]{figures/pair_bounds.pdf}
-\caption{The right-hand side of Theorem~\ref{thm:C1}, Eq.~\eqref{eq:C1_annealed}, for $0\le\Omega/\tau\le2$, with the coefficient $C_1^{\phys}=1/24+\zeta(3)/(8\pi^3)$ shown rounded as $0.0465127$. This is a formula evaluation of the proved bound, not a measured or simulated structure factor. Source: Eq.~\eqref{eq:C1_annealed} in \texttt{paper/main.tex}; the coefficient interval is checked in \texttt{SUPPLEMENT/replay.py} and \texttt{SUPPLEMENT/MANIFEST.sha256}.}
+\caption{Exact plot of the bound in Theorem~\ref{thm:C1}, Eq.~\eqref{eq:C1_annealed}, for $0\le\Omega/\tau\le2$, using the coefficient $C_1^{\phys}=1/24+\zeta(3)/(8\pi^3)$ rounded as $0.0465127$. It plots the proved bound, not a measured or simulated structure factor. Source: Eq.~\eqref{eq:C1_annealed} in \texttt{paper/main.tex}; the coefficient interval is checked in \texttt{replay/replay.py} and \texttt{replay/MANIFEST.sha256}.}
 \label{fig:one-contraction-bound}
 \end{figure}
 

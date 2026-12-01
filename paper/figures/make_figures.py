@@ -37,7 +37,7 @@ def setup_style():
 
 def save_both(fig, stem):
     fig.savefig(HERE / f"{stem}.pdf")
-    fig.savefig(HERE / f"{stem}.png", dpi=180)
+    fig.savefig(HERE / f"{stem}.png", dpi=160)
     plt.close(fig)
 
 

@@ -4,6 +4,7 @@ title: 'Replay supplement for Annealed Fisher bounds, normalized-minor Ward iden
 authors:
   - family-names: Rens
     given-names: Davis
+    email: davisrens@gmail.com
     affiliation: SuperMatics Inc.
     orcid: 'https://orcid.org/0000-0001-5839-5197'
 doi: 10.5281/zenodo.24413072
@@ -18,6 +19,7 @@ references:
     authors:
       - family-names: Rens
         given-names: Davis
+        email: davisrens@gmail.com
         affiliation: SuperMatics Inc.
         orcid: 'https://orcid.org/0000-0001-5839-5197'
     year: 2026
@@ -73,3 +75,6 @@ references:
         orcid: 'https://orcid.org/0000-0001-5839-5197'
     year: 2026
     doi: 10.5281/zenodo.24408871
+# Local readable-revision artifact only; this is not a new public release.
+# paper/main.pdf: 17 pages; 254157 bytes; SHA-256 b282f51fa5f61be6b2c0ad1e31d277e47e995777f4f711483f0855309bc21db2
+# SOURCE_DATE_EPOCH=1795996800 (2026-11-30 00:00 UTC)

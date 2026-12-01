@@ -58,32 +58,35 @@ def draw_box(ax, xy, width, height, face, title, body):
 def proof_route():
     fig, ax = plt.subplots(figsize=(8.2, 4.15))
     ax.set_xlim(0, 10)
-    ax.set_ylim(0, 5.4)
+    ax.set_ylim(0, 6.2)
     ax.axis("off")
 
-    w, h, y = 2.75, 1.55, 3.15
+    w, h, y = 2.75, 1.35, 4.4
     xs = [0.25, 3.62, 6.99]
     draw_box(ax, (xs[0], y), w, h, PALE_BLUE,
              "Static phonon mode",
-             r"Average with $p_0(b_0)$" + "\nFisher bound on response")
+             "Static-field average\nFisher bound on response")
     draw_box(ax, (xs[1], y), w, h, PALE_GREEN,
              "One dynamic contraction",
-             r"Normalized-minor Ward bound" + "\ncontrols the first derivative")
+             "Matsubara kernels estimate\nthe first-order correction")
     draw_box(ax, (xs[2], y), w, h, PALE_ORANGE,
              "First-order result",
-             r"$\mathbb{E}_0|\Delta S^{(1)}|$" + "\n" + r"$\leq C_1^{\mathrm{phys}}(\Omega/\tau)^2$")
+             "Averaged correction has a\nquadratic frequency bound")
     for left, right in [(xs[0] + w, xs[1]), (xs[1] + w, xs[2])]:
         ax.add_patch(FancyArrowPatch((left + 0.08, y + h / 2),
                                      (right - 0.08, y + h / 2),
                                      arrowstyle="-|>", mutation_scale=12,
                                      linewidth=1.4, color=BLUE))
+    draw_box(ax, (0.25, 3.05), 9.5, 0.82, PALE_GREEN,
+             "Separate Ward result",
+             "Controls a static-field derivative, not the derivative estimated in the one-contraction proof")
 
-    ax.text(5, 2.48, "Why this does not yet give a ceiling for the full pair structure factor",
+    ax.text(5, 2.45, "Why this does not yet give a ceiling for the full pair structure factor",
             ha="center", va="center", fontsize=10, fontweight="bold", color=VERMILION)
     notes = [
-        (0.42, "Second derivative", r"clean 2D metal: $\tau^{-2}$"),
-        (3.74, "Reweighting", r"synthetic mixture: $V(\Omega/\tau)^2$"),
-        (7.08, "Dressed response", "comparison with static response\nremains open"),
+        (0.42, "Second derivative", "clean 2D metal:\n" + r"weighted norm squared $\sim \tau^{-2}$"),
+        (3.74, "Reweighting", "synthetic two-point measure:\n" + r"covariance can grow as $V(\Omega/\tau)^2$"),
+        (7.08, "Dressed response", "static comparison\nremains open"),
     ]
     for x, head, text in notes:
         ax.text(x + 1.2, 1.45, head, ha="center", va="center",
@@ -103,12 +106,12 @@ def one_contraction_bound():
 
     fig, ax = plt.subplots(figsize=(6.6, 3.9))
     ax.plot(ratios, bound, color=BLUE, linewidth=2.5,
-            label=r"$C_1^{\mathrm{phys}}(\Omega/\tau)^2$")
+            label="Exact theorem bound")
     ax.fill_between(ratios, bound, color=PALE_BLUE, alpha=0.9)
     ax.set_xlim(0, 2)
     ax.set_ylim(0, max(bound) * 1.12)
-    ax.set_xlabel(r"Dimensionless phonon-to-temperature ratio $\Omega/\tau$")
-    ax.set_ylabel(r"Right-hand side bounding $\mathbb{E}_0|\Delta S^{(1)}|$")
+    ax.set_xlabel(r"Phonon frequency / thermal energy, $\Omega/\tau$")
+    ax.set_ylabel("Bound on mean absolute first-order correction")
     ax.grid(axis="y", color="#D6D6D6", linewidth=0.7)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)

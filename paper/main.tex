@@ -1,10 +1,11 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[hidelinks,pdfusetitle,hypertexnames=false]{hyperref}
 \usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{array}
 \newcommand{\DOI}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
 \newcommand{\doi}[1]{\DOI{#1}}
@@ -42,22 +43,29 @@
 \author{Davis Rens\thanks{Corresponding author: \href{mailto:davisrens@gmail.com}{davisrens@gmail.com}}\\
 % AFFILIATION: confirm with Davis at submission
 SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\hypersetup{pdfauthor={Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197}}
 \date{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Can slow lattice vibrations force electron pair correlations to disappear below a temperature proportional to the phonon frequency? That frequency-linear ceiling remains open, and this preprint does not establish it. We prove finite-graph bounds on the response to the static phonon field and to the first correction from time-dependent phonons; an additional finite-frequency Fisher bound holds when the optional Hubbard coupling is nonpositive. In the pure Holstein model, averaging over the static field bounds the first dynamic correction by $C_1^{\mathrm{phys}}(\Omega/\tau)^2$, where $\tau=\kB T$ and $C_1^{\mathrm{phys}}=1/24+\zeta(3)/(8\pi^3)$. A normalized pair-minor identity controls the required first derivative without a temperature-dependent loss, but these estimates do not bound the full interacting pair structure factor. We identify three mathematical obstacles to extending the first-order estimate to a frequency-linear ceiling. Metallic charge-density-wave domain walls near coexistence show a limit of the unresummed annealed method, not a physical counterexample. These results concern model correlators on finite graphs and do not establish a superconducting transition.
+Can slow lattice vibrations impose an upper temperature proportional to the phonon frequency, above which singlet pair correlations decay? That linear step remains open, and this preprint does not close it. We prove finite-graph bounds on the electronic response to a static phonon field, including a finite-frequency bound in the grand-canonical ensemble when the optional Hubbard coupling is nonpositive. In the grand-canonical pure Holstein model, the mean absolute first-order correction from time-dependent phonons is bounded by $C_1^{\mathrm{phys}}(\Omega/\tau)^2$, where $\Omega$ is the phonon frequency, $\tau=\kB T$, and $C_1^{\mathrm{phys}}=1/24+\zeta(3)/(8\pi^3)$. A separate Ward identity controls derivatives with respect to the static field. Neither result bounds the full interacting pair structure factor. We identify three obstacles to this approach and discuss metallic charge-density-wave domain walls as a possible obstruction to unresummed perturbation, not a counterexample to the ceiling. These model results do not establish a superconducting transition.
 \end{abstract}
 
 \section{Overview}
 \label{sec:overview}
 
-Can the pair correlations of electrons in the spinful Holstein model persist to temperatures proportional to the phonon frequency as the lattice vibrations become slow? A uniform answer would clarify how lattice dynamics constrain pairing across large systems. This paper does not answer that question. It proves intermediate bounds for the static phonon mode and for the first correction from time-dependent phonons, then identifies specific obstacles to turning those bounds into a ceiling on the full pairing scale.
+Can electron pairs persist as the lattice vibrations that mediate their attraction become slow? The question is whether the temperature above which singlet pair correlations decay is at most a constant times the phonon frequency. That ceiling would have to hold across system sizes and chemical potentials, at fixed hopping and static attraction. It remains open.
 
-For the Fisher, Ward, and one-contraction results, $\Lambda$ is a finite simple graph, $U>0$, $\tau>0$, $t\ge0$, and $\mu\in\R$ unless a row states a stricter condition. The table gives the additional hypotheses and the scope of each obstruction.
+The calculation separates the phonon field into time-independent and time-dependent parts. Averaging over the static field limits the electronic density response: the response can be large at a particular field without being large on average. The first-order correction from time-dependent phonons is controlled by that same response, so averaging removes the explicit factor of the static attraction. The Ward identity answers a separate question: how fast a normalized pair correlation matrix changes when the static field changes.
 
-\begin{table}[tbp]
+The full interacting system also changes how often each static field occurs. The first-order bound does not control this change of measure or higher derivatives. A clean-metal example shows a divergent second derivative, a synthetic two-point measure shows how reweighting can produce a term that grows with system size, and the finite-frequency Fisher bound controls a different response from the one needed for closure.
+
+\newpage
+For Table~\ref{tab:results-glance}, $\Lambda$ is a finite simple graph with $V=|\Lambda|$ sites, $U>0$ is the static attraction, $t\ge0$ is the hopping, $\mu\in\R$ is the chemical potential, and $\tau=\kB T>0$. The optional Hubbard coupling is $U_0$, with $U_0=0$ in the pure Holstein model. The particle number is $N$, the phonon frequency is $\Omega$, and $p_0$ is the static-field distribution. The first-order coefficient is $C_1^{\mathrm{phys}}=1/24+\zeta(3)/(8\pi^3)\approx0.0465127$, where $\zeta$ is the Riemann zeta function. The model pair-decay temperature is $\Tpair$.
+Here $L$ is the torus side length. The reweighting term compares two field configurations: $\Delta s_0$ is their difference in static pair weight per site and $\delta\bar a$ is their difference in partition-ratio slope divided by $V(\Omega/\tau)^2$. Extensive covariance requires $|\Delta s_0\delta\bar a|$ to stay bounded above and away from zero as $V$ grows.
+
+\begin{table}[H]
 \centering
 \small
 \caption{Results at a glance. Status labels are those used in the paper.}
@@ -68,29 +76,30 @@ For the Fisher, Ward, and one-contraction results, $\Lambda$ is a finite simple 
 \hline
 Result & Additional conditions or scope & Status & Location \\
 \hline
-Static-mode Fisher identity & Any $U_0\in\R$; grand-canonical or fixed $N=0,\ldots,2V$ & proved & Theorem~\ref{thm:S1} \\
-Finite-frequency conditional Fisher bound & $\Omega>0$, $U_0\le0$; grand-canonical compressibility and fixed-$N$ direction result as stated & proved & Theorem~\ref{thm:S2} \\
-Normalized-minor Ward bound & $U_0=0$; pointwise for every static field and direction, with averages under $p_0$ & proved & Theorem~\ref{thm:W2} \\
-Annealed one-contraction estimate & $U_0=0$, $t,\Omega>0$; static-field average under $p_0$, for $s\in[0,1]$ & proved & Theorem~\ref{thm:C1} \\
-Second-derivative and covariance obstructions & O1: clean square torus, $t>0$, $\mu\in(-4t,4t)$, $b_0=0$, smooth density of states at zero, $L\gg t/\tau$; O2: synthetic equal-weight two-phase mixture (or narrow smoothing) compatible with Theorem~\ref{thm:S1}, with unequal pair weights and dynamic slopes, not established for $p_0$ & proved & Appendix~\ref{app:obstructions} \\
-Dressed-versus-static response comparison & Dynamic phonons may alter the electronic spectrum; no comparison bound is proved & open & Remark~\ref{rem:O3} \\
-Coupling-independent closure argument & Conditional on expected, unproved finite-$T$ pairing at intermediate or strong coupling & conditional & Remark~\ref{rem:O3} \\
-Frequency-linear ceiling for $\Tpair$ & Target $\kB\Tpair\le C(t,U)\Omega$ (possibly with logarithmic factors), uniform in volume and $\mu$ as $\Omega\downarrow0$ & open & Section~\ref{sec:limits} \\
+Static-mode Fisher identity & Any $U_0\in\R$; grand-canonical or fixed $N=0,\ldots,2V$; in fixed $N$, uniform-shift response vanishes and local diagonals remain bounded by $U^{-1}$ & proved & Theorem~\ref{thm:S1}; Cor.~\ref{cor:S1a}(ii) \\
+Near-Fermi spectral-weight bound & Grand-canonical, $U_0=0$, any $a>0$; expected fraction in $|\varepsilon|\le a\tau$ at most $2\cosh^2(a/2)\tau/U$ & proved & Cor.~\ref{cor:S1a}(i) \\
+Finite-frequency conditional Fisher bound & $\Omega>0$, $U_0\le0$; grand-canonical ensemble & proved & Theorem~\ref{thm:S2} \\
+Weighted Fisher inequality & Static marginal: any $U_0\in\R$, grand-canonical or fixed $N=0,\ldots,2V$; finite-frequency: $\Omega>0$, $U_0\le0$, grand-canonical only; every $v\in\R^V$ and $C^1$ scalar or matrix $F$ of polynomial growth with polynomially bounded $v\cdot\nabla F$ & proved & Theorem~\ref{thm:W1} \\
+Normalized-minor Ward bound & Grand-canonical, $U_0=0$; every static field and direction, with averages under $p_0$ & proved & Theorem~\ref{thm:W2} \\
+One-contraction bound $C_1^{\mathrm{phys}}(\Omega/\tau)^2$ without logarithms & Grand-canonical, $U_0=0$, $t,\Omega>0$; mean under $p_0$ of the absolute derivative at zero as dynamic coupling varies from zero to one & proved & Theorem~\ref{thm:C1} \\
+Second-derivative divergence & Grand-canonical, $U_0=0$; zero static field, clean square torus of side $L\gg t/\tau$, $t>0$, $\mu\in(-4t,4t)$, smooth density of states at zero; thermodynamic then low-temperature limit & proved & Prop.~\ref{prop:O1} \\
+Extensive reweighting covariance & Synthetic equal-weight two-point measure, with the scaled contrasts above. Not established for the true $p_0$ & proved & Prop.~\ref{prop:O2} \\
+Dressed-versus-static response comparison & Grand-canonical, $U_0=0$, $\Omega>0$; both responses at the same static field & open & Remark~\ref{rem:O3} \\
+Coupling-independent closure obstruction & Coefficient below one at the pairing temperature; conditional on expected, unproved finite-temperature pairing at intermediate or strong coupling & conditional & Remark~\ref{rem:O3} \\
+Frequency-linear ceiling for $\Tpair$ & Target $\kB\Tpair\le C(t,U)\Omega$ (possibly with logarithmic factors), uniform in volume and $\mu$ at fixed $t,U$ as $\Omega\downarrow0$ & open & Section~\ref{sec:limits} \\
 \hline
 \end{tabular}
 \endgroup
 \end{table}
 
-The figure sketches the route and where it stops. The proof uses the static ensemble to bound the first-order correction; the second-order derivative and the change from static to interacting response prevent the present estimates from closing a bound for the full structure factor. Neither obstruction proves that every possible route must fail.
-
-\begin{figure}[!tb]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.98\linewidth]{figures/holstein_setup.pdf}
-\caption{Argument schematic and its limits. The static-mode Fisher estimate and normalized-minor Ward identity control the averaged first-order correction. The clean-metal second-derivative divergence and synthetic-mixture covariance obstruct this attempted closure; comparison with the dressed response remains open. These results do not prove that every route fails. Source: Theorems~\ref{thm:S1}, \ref{thm:S2}, \ref{thm:W2}, \ref{thm:C1}, Propositions~\ref{prop:O1}, \ref{prop:O2}, and Remark~\ref{rem:O3} in \texttt{paper/main.tex}.}
+\caption{The dynamic kernels and static Fisher identity give the first-order bound. The Ward identity separately controls a static-field derivative. The bottom row identifies obstacles to bounding the full pair structure factor by this route. Source: Theorems~\ref{thm:S1}, \ref{thm:S2}, \ref{thm:W2}, \ref{thm:C1}, Propositions~\ref{prop:O1}, \ref{prop:O2}, and Remark~\ref{rem:O3} in \texttt{paper/main.tex}.}
 \label{fig:proof-route}
 \end{figure}
 
-The results concern model Hamiltonians and correlators on finite graphs. They are not experimental measurements, material predictions, or evidence that a superconducting transition occurs. In particular, the frequency-linear ceiling on $\kB\Tpair$ remains open.
+Figure~\ref{fig:proof-route} maps the first-order estimate, the separate Ward bound, and the remaining closure steps.
 
 \section{Introduction and model setup}
 \label{sec:intro}
@@ -99,59 +108,14 @@ Establishing a frequency-linear upper bound $\kB \Tpair \le C(t,U)\Omega$ (possi
 
 Because the resonance of \cite{rens2026barriers2} occurs at atypical static fields, a natural proposal is to anneal over the zero-Matsubara phonon mode before estimating dynamic phonon contractions, using integration by parts (Fisher information) on the static-mode measure rather than pointwise static bounds. This note carries out that programme completely through first order in the dynamic coupling and establishes precisely where it closes and where it breaks down.
 
-\subsection{Hamiltonian, Matsubara split, and observables}
+Appendix~\ref{app:proofs} gives the Hamiltonian, the phonon decomposition, and the pair observables. We use $\hbar=\kB=1$ and inverse temperature $\beta=1/\tau$. The static field $b_0\in\R^V$ (also written $b$) is the time-independent part of the phonon field in energy units. The remaining modes have frequencies $\nu_n=2\pi n\tau$ and weights $U_n$ from Eq.~\eqref{eq:Un}. A parameter $s\in[0,1]$ scales these weights from the static model to the full model. The static density $p_0$ in Eq.~\eqref{eq:p0} weights each field by its Gaussian phonon factor and electronic partition function.
 
-Let $\Lambda$ be any finite simple graph with $V = |\Lambda|$ vertices (for example the one-dimensional ring $\Z/L\Z$ or the two-dimensional square torus $(\Z/L\Z)^2$). Set $\hbar = \kB = 1$, $\tau = \beta^{-1} > 0$, hopping $t \ge 0$, chemical potential $\mu \in \R$, phonon frequency $\Omega = \sqrt{K/M} > 0$, electron-phonon relaxation energy $U = F^2/K > 0$, and optional on-site Hubbard interaction $U_0 \in \R$. On the fermionic-phononic Hilbert space $\mathcal{F} \otimes \mathcal{H}_{\ph}$, the Holstein-Hubbard Hamiltonian is
-\begin{equation}
-H = H_{\el} + \sum_{x \in \Lambda} \left[\frac{P_x^2}{2M} + \frac{K X_x^2}{2} - F X_x (n_x - 1)\right],
-\label{eq:H}
-\end{equation}
-where $n_{x\sigma} = c_{x\sigma}^\dagger c_{x\sigma}$, $n_x = n_{x\uparrow} + n_{x\downarrow}$, $N = \sum_{x\in\Lambda} n_x$, $[X_x, P_y] = i\delta_{xy}$, and
-\begin{equation}
-H_{\el} = -t \sum_{\langle x,y\rangle, \sigma\in\{\uparrow,\downarrow\}} \left(c_{x\sigma}^\dagger c_{y\sigma} + \mathrm{h.c.}\right) - \mu N + U_0 \sum_{x \in \Lambda} \left(n_{x\uparrow}-\tfrac{1}{2}\right)\left(n_{x\downarrow}-\tfrac{1}{2}\right).
-\label{eq:Hel}
-\end{equation}
-For $U_0 = 0$, the single-spin static Hamiltonian at static field $b = (b_x)_{x\in\Lambda} \in \R^V$ is the $V \times V$ real symmetric matrix
-\begin{equation}
-h_b := -t A_\Lambda - \diag(\mu + b),
-\label{eq:hb}
-\end{equation}
-where $(A_\Lambda)_{xy} = \mathbf{1}_{\{x\sim y\}}$ is the adjacency matrix of $\Lambda$. Decomposing the imaginary-time phonon coordinate as $X_x(u) = \beta^{-1/2} X_{0,x} + \sum_{n \neq 0} \widetilde{X}_{n,x} e^{-i\nu_n u}$ with Matsubara frequencies $\nu_n = 2\pi n \tau$ and defining the energy-dimensioned static field $b_0 := F \beta^{-1/2} X_0 \in \R^V$ and dynamic field $b_{\dyn}(u) := F(X(u) - \beta^{-1/2}X_0)$ ($\int_0^\beta b_{\dyn}(u)\,du = 0$), the free-phonon Euclidean action takes the form
-\begin{equation}
-S_{\ph}[b_0, b_{\dyn}] = \frac{\beta |b_0|^2}{2U} + \sum_{n \ge 1} \frac{\beta (\nu_n^2 + \Omega^2)}{U \Omega^2} |b_n|^2,
-\qquad b_n := \frac{1}{\beta}\int_0^\beta b_{\dyn}(u) e^{i\nu_n u}\,du \in \C^V.
-\label{eq:Sph}
-\end{equation}
-In Matsubara space the nonzero-frequency covariance is $\E_{\dyn}[b_{n,x} b_{-m,y}] = \tau U_n \delta_{nm}\delta_{xy}$ (each complex mode $b_{n,x} = \xi_{n,x} + i\eta_{n,x}$ has two independent real components of variance $\frac{1}{2}\tau U_n$), equivalently
-\begin{equation}
-\E_{\dyn}[b_{\dyn,x}(u) b_{\dyn,y}(0)] = \sum_{n\neq 0} \tau U_n e^{-i\nu_n u}\delta_{xy} = 2\sum_{n \ge 1} \tau U_n \cos(\nu_n u)\delta_{xy}, \qquad U_n := \frac{U\Omega^2}{\nu_n^2 + \Omega^2},
-\label{eq:Un}
-\end{equation}
-consistent with the harmonic-oscillator variance $F^2\langle X(0)^2\rangle = \frac{U\Omega}{2}\coth(\frac{\beta\Omega}{2}) = \tau U + 2\sum_{n\ge 1}\tau U_n$.
-
-Introducing a scaling parameter $s \in [0,1]$ multiplying the dynamic phonon propagator ($U_n \mapsto s U_n$), the static ensemble ($s=0$) has probability density
-\begin{equation}
-p_0(b) = Z_0^{-1} e^{-\Phi_0(b)/\tau}, \qquad \Phi_0(b) := \frac{|b|^2}{2U} - \tau \log Z_{\el,0}(b), \qquad Z_{\el,0}(b) := \Tr_{\mathcal{F}} e^{-\beta H_{\el}(b)},
-\label{eq:p0}
-\end{equation}
-with $H_{\el}(b) := H_{\el} - \sum_{x\in\Lambda} b_x (n_x - 1)$. For $U_0 = 0$, $Z_{\el,0}(b) = e^{-\beta \sum_x b_x} \det(I + e^{-\beta h_b})^2 > 0$.
-
-The singlet pair operator is $\Delta_x := c_{x\downarrow} c_{x\uparrow}$, and the equal-time pair structure factor at dynamic coupling $s \in [0,1]$ is
-\begin{equation}
-S_s := \frac{1}{V} \sum_{x,y \in \Lambda} \langle \Delta_x \Delta_y^\dagger \rangle_s, \qquad S_\Omega := S_{s=1}.
-\label{eq:Ss}
-\end{equation}
-At fixed static field $b$ ($s = 0$, $U_0 = 0$), Wick's theorem gives $\langle \Delta_x \Delta_y^\dagger \rangle_{b,0} = (Q_b)_{xy}^2$, where the normalized pair-minor matrix (particle-hole-reversed Green's matrix) is
-\begin{equation}
-Q_b := (I + e^{-\beta h_b})^{-1} = I - f_\tau(h_b) = q_\tau(h_b), \qquad f_\tau(\varepsilon) := \frac{1}{1+e^{\beta\varepsilon}}, \quad q_\tau(\varepsilon) := 1 - f_\tau(\varepsilon) = \frac{1}{1+e^{-\beta\varepsilon}}.
-\label{eq:Qb}
-\end{equation}
-Since $0 \preceq Q_b \preceq I$, every static field satisfies $S_0(b) = \frac{1}{V}\sum_{x,y}(Q_b)_{xy}^2 = \frac{1}{V}\Tr(Q_b^2) \le 1$, and $\sum_y \langle \Delta_x \Delta_y^\dagger\rangle_{b,0} = (Q_b^2)_{xx} \le 1$. Throughout, $\Tpair$ denotes the model pair-decay temperature defined by exponential decay of $\langle \Delta_x^\dagger \Delta_y \rangle$ uniformly in volume and chemical potential as in \cite{rens2026barriers2}, never a measured transition temperature.
+The equal-time pair structure factor $S_s$ sums correlations of the singlet pair operator $\Delta_x=c_{x\downarrow}c_{x\uparrow}$ and divides by volume, where $c_{x\sigma}$ annihilates an electron of spin $\sigma$ at site $x$. Write $S_\Omega=S_{s=1}$. In the grand-canonical pure Holstein model at a fixed field, $h_b$ is the single-spin Hamiltonian and $Q_b$ the normalized pair-minor matrix from Eqs.~\eqref{eq:hb} and \eqref{eq:Qb}. Then $S_0(b)\le1$. The model temperature $\Tpair$ concerns exponential decay of $\langle\Delta_x^\dagger\Delta_y\rangle$ uniformly in volume and chemical potential as in \cite{rens2026barriers2}; it is not a measured transition temperature.
 
 \section{Matrix Fisher bounds for static and finite-frequency modes}
 \label{sec:fisher}
 
-\subsection{Static-mode matrix Fisher identity and near-Fermi spectral bound}
+\subsection{Static-mode matrix Fisher identity}
 
 \begin{theorem}[Static-mode matrix Fisher identity]
 \label{thm:S1}
@@ -167,29 +131,12 @@ Then:
 \E_0[\chi_b] = \frac{1}{U} I - \frac{1}{\tau} \E_0\bigl[(\nabla \Phi_0)(\nabla \Phi_0)^T\bigr] \preceq \frac{1}{U} I.
 \label{eq:S1}
 \end{equation}
-\item Omitting $-1$ in $(n_x - 1)$ removes the c-number $+\sum_x b_x$ from $H_{\el}(b)$, subtracting $\sum_x b_x$ from $\Phi_0(b)$ and shifting $\nabla \Phi_0(b)$ by $-\mathbf{1}$; because the shift is linear in $b$, its Hessian is identically zero, so $\chi_b$ and \eqref{eq:S1} are unchanged.
+\item Omitting $-1$ in $(n_x - 1)$ removes the c-number $+\sum_x b_x$ from $H_{\el}(b)$, subtracting $\sum_x b_x$ from $\Phi_0(b)$ and shifting $\nabla \Phi_0(b)$ by $-\mathbf{1}$; because the shift is linear in $b$, its Hessian is identically zero. The response $\chi_b$ at fixed $b$ is unchanged, and \eqref{eq:S1} holds with expectations under the new field distribution.
 \end{enumerate}
 \end{theorem}
 
-\begin{corollary}[Uniform-shift spectral bound and ensemble contrast]
-\label{cor:S1a}
-Under the hypotheses of Theorem~\ref{thm:S1}, testing \eqref{eq:S1} on $v = \mathbf{1} = (1,\dots,1)^T$ gives:
-\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
-\item In the grand-canonical ensemble at $U_0 = 0$, $\mathbf{1}^T \chi_b \mathbf{1} = 2\beta \Tr[f_\tau(h_b)q_\tau(h_b)] = 2\Tr[-f_\tau'(h_b)]$, so
-\begin{equation}
-2 \E_0 \Tr[-f_\tau'(h_b)] \le \frac{V}{U},
-\label{eq:S1a_trace}
-\end{equation}
-and for every $a > 0$, since $-f_\tau'(\varepsilon) = \frac{1}{4\tau \cosh^2(\varepsilon/(2\tau))} \ge \frac{1}{4\tau \cosh^2(a/2)}\mathbf{1}_{\{|\varepsilon| \le a\tau\}}$,
-\begin{equation}
-\frac{1}{V} \E_0 \Tr\mathbf{1}_{\{|h_b| \le a\tau\}} \le 2\cosh^2(a/2)\,\frac{\tau}{U}.
-\label{eq:S1a_proj}
-\end{equation}
-\item In a fixed-$N$ canonical sector, $\sum_{x\in\Lambda}(n_x - 1) = N - V$ is a c-number, so $\mathbf{1}^T \chi_b^{\can} \mathbf{1} \equiv 0$ identically: \eqref{eq:S1} holds trivially along $v = \mathbf{1}$ ($0 \le V/U$) and yields no near-Fermi projector bound \eqref{eq:S1a_proj}. However, orthogonal and single-site directions ($v \perp \mathbf{1}$ or $v = e_z$) remain nontrivial and satisfy $\E_0[(\chi_b^{\can})_{zz}] \le U^{-1}$.
-\end{enumerate}
-\end{corollary}
 
-\noindent\emph{Proof of Theorem~\ref{thm:S1} and Corollary~\ref{cor:S1a} is in Appendix~\ref{app:proofs}.}
+Integration by parts subtracts a positive square from the bare phonon response in Eq.~\eqref{eq:S1}. The resulting average bound needs no pointwise convexity. The proof and near-Fermi spectral consequence are in Appendix~\ref{app:proofs}.
 
 
 \subsection{True finite-frequency conditional matrix Fisher bound}
@@ -198,7 +145,7 @@ We now lift Theorem~\ref{thm:S1} to the true zero-Matsubara marginal of the inte
 
 \begin{theorem}[True finite-$\Omega$ conditional matrix Fisher bound]
 \label{thm:S2}
-Consider the full quantum Holstein-Hubbard model \eqref{eq:H} and \eqref{eq:Hel} at any finite graph $\Lambda$, $\Omega > 0$, $\tau = \beta^{-1} > 0$, $t \ge 0$, $U > 0$, $\mu \in \R$, with $U_0 \le 0$ (pure Holstein $U_0 = 0$ or attractive Hubbard $U_0 < 0$). Write the partition function as
+In the grand-canonical ensemble, consider the full quantum Holstein-Hubbard model \eqref{eq:H} and \eqref{eq:Hel} at any finite graph $\Lambda$, $\Omega > 0$, $\tau = \beta^{-1} > 0$, $t \ge 0$, $U > 0$, $\mu \in \R$, with $U_0 \le 0$ (pure Holstein $U_0 = 0$ or attractive Hubbard $U_0 < 0$). Write the partition function as
 \begin{equation}
 Z_\Omega = \left(\frac{\beta}{2\pi U}\right)^{V/2} \int_{\R^V} e^{-\beta |b_0|^2/(2U)} Z_{\cond}(b_0)\,db_0,
 \label{eq:ZOmega_split}
@@ -221,42 +168,23 @@ we have $\Hess_{b_0}\Phi_{\dyn}(b_0) = U^{-1} I - \chi_{b_0}^{\cond}$ and the $V
 \E_{\dyn}\bigl[\kappa_{\cond}(b_0)\bigr] := \frac{1}{V} \E_{\dyn}\!\left[\frac{\partial \langle N \rangle_{b_0}^{\cond}}{\partial \mu}\right] = \frac{1}{V} \E_{\dyn}\bigl[\beta \Var_{b_0}^{\cond}(N)\bigr] \le \frac{1}{U}.
 \label{eq:S2_comp}
 \end{equation}
-In fixed-$N$ sectors, $\mathbf{1}^T \chi_{b_0}^{\cond} \mathbf{1} \equiv 0$, while single-site directions $v = e_z$ still yield $\E_{\dyn}[(\chi_{b_0}^{\cond})_{zz}] \le U^{-1}$.
 \end{enumerate}
 \end{theorem}
 
-\noindent\emph{Proof is in Appendix~\ref{app:proofs}.}
+The proof in Appendix~\ref{app:proofs} uses a determinant square for the grand-canonical conditional partition function, then integrates by parts. That determinant-square argument does not give the finite-frequency bound at fixed particle number.
 
 
-\begin{remark}[Repulsive Hubbard sign failure and comparison with prior literature]
-\label{rem:S2_compare}
-For $U_0 > 0$, the identity $U_0(n_{x\uparrow}-\frac{1}{2})(n_{x\downarrow}-\frac{1}{2}) = +\frac{U_0}{2}(n_x-1)^2 - \frac{U_0}{4}$ has the opposite sign, so decoupling introduces an imaginary scalar field or couples to $(n_{x\uparrow} - n_{x\downarrow})$ and breaks $h_\uparrow = h_\downarrow$ spin-square factorization. On non-bipartite graphs or with spin imbalance, individual real-path traces become negative (checked numerically in the supplement on a 3-site triangle at $U_0 = 10$, $N_\uparrow = 2, N_\downarrow = 1$, where $4/120$ sampled paths have negative trace), so unconditional positivity via spin-square factorization fails for $U_0 > 0$ outside bipartite half filling.
 
-Notice the exact structural difference between Theorems~\ref{thm:S1} and~\ref{thm:S2} and existing rigorous Holstein bounds. Miyao's susceptibility theorem \cite{miyao2017} extends Gaussian domination under repulsive positivity assumptions to bound the charge susceptibility by $O(1/U_{\mathrm{eff}})$ (an $\Omega$-independent upper bound on charge fluctuations, not on pair order or $O(\Omega)$), while his Pirogov-Sinai stability theorem \cite{miyao2024} requires a lower frequency bound $\Omega \ge \Omega_*$ that excludes $\Omega \downarrow 0$. Conversely, perturbative static-resonance estimates at small hopping $t/U \ll 1$ and $\Omega \le \tau \le U/16$ collapse into the strong-coupling $t^2/U$ regime \cite{rens2026strong}. By contrast, Theorems~\ref{thm:S1} and~\ref{thm:S2} are non-perturbative in $t/U$, independent of graph dimension and ball growth, valid for all $\tau, \Omega > 0$, and hold directly under the interacting marginal $p_{\dyn}(b_0)$. What Theorem~\ref{thm:S2} does not provide is a direct bound on the bare static density of states $\Tr[-f_\tau'(h_{b_0})]$ under $p_{\dyn}$ (since $\chi_{b_0}^{\cond}$ is the dressed conditional compressibility, not $\chi_{b_0}$) or on off-diagonal pair correlations $S_\Omega$.
-\end{remark}
 
-\section{Weighted Fisher inequality and first-order Ward control of pair minors}
+\section{First-order Ward control of pair minors}
 \label{sec:ward}
 
-\begin{theorem}[Weighted Fisher inequality]
-\label{thm:W1}
-Let $p(b) = Z^{-1} e^{-\Phi(b)/\tau}$ be either the static marginal $p_0(b)$ (with $\chi_b^{\mathrm{eff}} = \chi_b$, $\Phi = \Phi_0$) or the finite-$\Omega$ conditional marginal $p_{\dyn}(b_0)$ (with $\chi_b^{\mathrm{eff}} = \chi_{b_0}^{\cond}$, $\Phi = \Phi_{\dyn}$, $U_0 \le 0$). For every direction $v \in \R^V$ and every $C^1$ matrix-valued (or scalar) observable $F: \R^V \to \C^{r \times s}$ of polynomial growth with polynomially bounded $v\cdot\nabla F$,
-\begin{equation}
-\E\bigl[\|F\|_{\HS}^2\, v^T \chi_b^{\mathrm{eff}} v\bigr]
-\le \frac{|v|^2}{U}\E\bigl[\|F\|_{\HS}^2\bigr] + \tau\,\E\bigl[\|v\cdot\nabla F\|_{\HS}^2\bigr],
-\label{eq:W1}
-\end{equation}
-with exact equality when the nonnegative defect $\frac{1}{\tau}\E[\|F(v\cdot\nabla\Phi) - \tau(v\cdot\nabla F)\|_{\HS}^2]$ is retained on the left-hand side for real scalar or real matrix-valued $F$.
-\end{theorem}
 
-\noindent\emph{Proof is in Appendix~\ref{app:proofs}.}
-
-
-A central question for the weighted Fisher route is whether differentiating a pair-carrying minor $F$ introduces an uncontrolled $\tau^{-1}$ penalty in the gradient term $\tau \E[\|v\cdot\nabla F\|_{\HS}^2]$. The next theorem proves that for normalized pair minors $Q_b$, no $\tau^{-1}$ loss occurs at first order.
+The weighted Fisher estimate in Appendix~\ref{app:proofs} charges a cost for differentiating an observable. For the normalized pair-minor matrix $Q_b$, that cost stays bounded on average as temperature falls. The derivative $\partial_v$ varies the static field in direction $v$, and $\|\cdot\|_{\HS}$ denotes the Hilbert-Schmidt norm.
 
 \begin{theorem}[First-order Ward identity for normalized pair minors]
 \label{thm:W2}
-Take $U_0 = 0$ and let $Q_b = q_\tau(h_b) = (I + e^{-\beta h_b})^{-1}$ be the normalized pair-minor matrix \eqref{eq:Qb}. For every $b \in \R^V$, every direction $v \in \R^V$, and every $\tau > 0$:
+In the grand-canonical pure Holstein model ($U_0=0$), let $Q_b = q_\tau(h_b) = (I + e^{-\beta h_b})^{-1}$ be the normalized pair-minor matrix \eqref{eq:Qb}. For every $b \in \R^V$, every direction $v \in \R^V$, and every $\tau > 0$:
 \begin{equation}
 \tau \sum_{x,y \in \Lambda} \bigl|\partial_v (Q_b)_{xy}\bigr|^2 = \tau \|\partial_v Q_b\|_{\HS}^2 \le \frac{1}{8}\, v^T \chi_b v.
 \label{eq:W2_pointwise}
@@ -272,22 +200,20 @@ Consequently, averaging under $p_0$ and applying Theorem~\ref{thm:S1} and Theore
 \end{equation}
 \end{theorem}
 
-\noindent\emph{Proof is in Appendix~\ref{app:proofs}.}
+The proof in Appendix~\ref{app:proofs} compares the divided differences of the Fermi function in the derivative of $Q_b$ and in the density response. Unnormalized minors carry an additional partition-function derivative.
 
 
-\begin{remark}[Contrast with unnormalized determinant minors]
-\label{rem:unnorm}
-The cancellation in Theorem~\ref{thm:W2} depends crucially on normalization by $Z_{\el,0}(b)$. An unnormalized minor $\widetilde{M}_{xy}(b) := Z_{\el,0}(b)^{1/2} (Q_b)_{xy}$ acquires the partition-function gradient $\partial_v \log Z_{\el,0}^{1/2} = \frac{\beta}{2} \langle v\cdot(n - 1)\rangle_{b,0}$, so $\tau |\partial_v \widetilde{M}_{xy}|^2 \sim \frac{1}{4\tau} |\langle v\cdot(n-1)\rangle_{b,0}|^2 |\widetilde{M}_{xy}|^2$ genuinely diverges as $\Theta(\tau^{-1})$ whenever $\langle n_z - 1\rangle_{b,0} \neq 0$ (verified numerically in the supplement on a 4-site ring at $\mu = 1$).
-\end{remark}
 
 \section{The one-contraction estimate and three obstructions to closure}
 \label{sec:onecontraction}
 
 \subsection{Exact annealed one-contraction bound}
 
+The derivative in $s$ at zero isolates one contraction of the time-dependent phonon field. The Matsubara sums bound the vertex and self-energy terms by the local static response. Averaging then uses the diagonal bound in Theorem~\ref{thm:S1}, not the Ward derivative bound. Figure~\ref{fig:one-contraction-bound} plots the resulting bound in Eq.~\eqref{eq:C1_annealed}.
+
 \begin{theorem}[Exact static-measure one-contraction bound]
 \label{thm:C1}
-Take $U_0 = 0$ and let $S_s(b_0) := \frac{1}{V}\sum_{x,y\in\Lambda} \langle \Delta_x \Delta_y^\dagger \rangle_{b_0, s}$ be the conditional equal-time pair structure factor at dynamic coupling $s \in [0,1]$, with exact first-order dynamic correction at fixed static field $b_0$:
+In the grand-canonical pure Holstein model ($U_0=0$), let $S_s(b_0) := \frac{1}{V}\sum_{x,y\in\Lambda} \langle \Delta_x \Delta_y^\dagger \rangle_{b_0, s}$ be the conditional equal-time pair structure factor at dynamic coupling $s \in [0,1]$, with exact first-order dynamic correction at fixed static field $b_0$:
 \[
 \Delta S^{(1)}(b_0) := \left.\frac{\partial S_s(b_0)}{\partial s}\right|_{s=0} = \Delta S^{(1)}_{\vertop}(b_0) + \Delta S^{(1)}_{\SE}(b_0).
 \]
@@ -323,47 +249,23 @@ and hence
 
 \noindent\emph{Proof is in Appendix~\ref{app:proofs}.}
 
-\begin{figure}[!tb]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.80\linewidth]{figures/pair_bounds.pdf}
-\caption{Exact plot of the bound in Theorem~\ref{thm:C1}, Eq.~\eqref{eq:C1_annealed}, for $0\le\Omega/\tau\le2$, using the coefficient $C_1^{\phys}=1/24+\zeta(3)/(8\pi^3)$ rounded as $0.0465127$. It plots the proved bound, not a measured or simulated structure factor. Source: Eq.~\eqref{eq:C1_annealed} in \texttt{paper/main.tex}; the coefficient interval is checked in \texttt{replay/replay.py} and \texttt{replay/MANIFEST.sha256}.}
+\caption{Exact upper bound from Eq.~\eqref{eq:C1_annealed} in \texttt{paper/main.tex}, with $C_1^{\phys}=1/24+\zeta(3)/(8\pi^3)$ and $0\le\Omega/\tau\le2$. The theorem assumes $\Omega>0$; zero is the limiting endpoint. The curve is not a measurement.}
 \label{fig:one-contraction-bound}
 \end{figure}
 
 
-\subsection{Three exact obstructions to a one-contraction closure}
+\subsection{Why the first-order bound does not close}
 
-Although Theorem~\ref{thm:W2} eliminates $\tau^{-1}$ at first order and Theorem~\ref{thm:C1} closes the static-measure one-contraction expectation without logarithmic losses, closing a self-contained bound $S_\Omega \le 1 + \varepsilon(\Omega/\tau) S_\Omega$ for the interacting structure factor is blocked by three distinct obstructions.
+This route seeks a bound $S_\Omega\le 1+\varepsilon(\Omega/\tau)S_\Omega$ for the full interacting structure factor, where $\varepsilon$ must be below one for absorption. The first-order estimates do not give that inequality. As Appendix~\ref{app:obstructions} shows, the next static-field derivative can diverge and changing the measure adds a covariance to the derivative of the full average. The example does not show coexistence in the Holstein static measure or determine the sign of the true slope. Applying the same pointwise bounds under the interacting measure would require control of the bare static response; the conditional-response bound does not provide it.
 
-The two proved obstruction statements are given in Appendix~\ref{app:obstructions}. In words, the second-derivative diagnostic diverges in the stated clean-metal example, and a synthetic two-phase measure can produce a covariance proportional to $V(\Omega/\tau)^2$. Neither result establishes coexistence in the Holstein static measure, fixes the sign of the true slope, or proves that all possible routes to a ceiling fail.
-
-
-
-Numerically in the supplement, on a $24\times 24$ torus at $t=1.0, \mu=0.3$ as $\tau$ drops from $0.2$ to $0.025$, $\frac{\tau}{V}\|\partial_{\mathbf{1}}^2 Q_0\|_{\HS}^2$ rises from $0.199$ to $9.527$; furthermore, on a 3-site triangle ($t=1, \mu=1$, which has two degenerate zero modes at $b_0=0$) at $b_0 = \tau(0.8,-1.5,0.7)$ and $\Omega/\tau = 0.2$, $\tau|\partial_{b_{0,0}}\Delta S^{(1)}(b_0)|^2$ diverges as $\Theta(\tau^{-3})$. Notice the precise scope of Proposition~\ref{prop:O1}: it rules out uniform second-derivative and weighted-Fisher-norm closures (such as bounding $\tau\E_0|\partial_{b_0}\Delta S^{(1)}|^2$ pointwise or via \eqref{eq:W1}), rather than ruling out every possible cancellation-preserving interpolation.
-
-
-
-Proposition~\ref{prop:O2} uses a synthetic bimodal ensemble rather than proving first-order phase coexistence in the actual Holstein static marginal $p_0(b_0)$, and an extensive absolute covariance does not establish the sign of $dS_s/ds|_{s=0}$; rather, it proves that Theorem~\ref{thm:S1} alone cannot rule out an extensive $\Theta(V(\Omega/\tau)^2)$ covariance term in $dS_s/ds|_{s=0}$.
-
-\begin{remark}[Obstruction O3 (conditional obstruction / open gap): Resummed $p_{\dyn}$ mismatch and $(t,U)$-blindness]
-\label{rem:O3}
-Unlike Proposition~\ref{prop:O1}, the two barriers below represent an open technical gap and a conditional obstruction rather than an unconditional proof of failure. If one avoids expanding $P_s$ and works directly under the resummed exact dynamic marginal $p_{\dyn}(b_0) = P_{s=1}(b_0)$ via Theorem~\ref{thm:S2}, two obstacles remain:
-\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-\item \emph{Open gap:} Theorem~\ref{thm:S2} bounds $\E_{\dyn}[\chi_{b_0}^{\cond}] \preceq U^{-1} I$, not the bare static response $\E_{\dyn}[\chi_{b_0}]$ that appears on the right-hand side of Theorem~\ref{thm:W2} \eqref{eq:W2_pointwise} and Theorem~\ref{thm:C1} \eqref{eq:C1_pointwise}; closing without expanding $P_s$ requires bounding $\chi_{b_0}$ in terms of $\chi_{b_0}^{\cond}$, which is open when dynamic phonons alter the electronic spectrum.
-\item \emph{Conditional obstruction:} Even with $b_0 \equiv 0$ held fixed, the one-contraction bound \eqref{eq:C1_annealed} is $C_1^{\phys}(\Omega/\tau)^2$ with $C_1^{\phys} \approx 0.04651$ independent of $(t,U)$. Any $(t,U)$-independent global Gronwall closure $S_\Omega \le 1 + \varepsilon(\Omega/\tau) S_\Omega$ valid for all $\tau > 0$ would forbid divergent $S_\Omega$ at every temperature $T > 0$, which is conditional on (and contradicts) the expected, though unproved, existence of finite-$T_c$ pairing at intermediate or strong coupling. Any valid closure must therefore incorporate $(t,U)$-dependent multi-contraction physics.
-\end{enumerate}
-Only in the trivial ultra-dilute or filled-band regime $|\mu| > 4t + U + c\,\tau\log(1/\tau)$ where the Fock space is thermally empty or full up to $e^{-\beta\Delta_{\mathrm{band}}}$ is $S_\Omega \le 1 + O(e^{-\beta\Delta_{\mathrm{band}}})$ closed trivially.
-\end{remark}
 
 \section{Evaluation of metallic CDW domain walls near coexistence}
 \label{sec:domainwall}
 
-A natural candidate physical mechanism for evading Theorem~\ref{thm:S1} and Corollary~\ref{cor:S1a} is a two-dimensional square torus $(\Z/L\Z)^2$ ($V = L^2$) near charge-density-wave (CDW) coexistence, hosting metallic domain walls between antiphase gapped CDW domains ($b_{0,x} = 0$ on a strip of width $O(1)$ and length $L$, and $b_{0,x} = \pm \Delta_{\mathrm{CDW}} (-1)^{x_1+x_2}$ with $\Delta_{\mathrm{CDW}} \sim U$ in the two bulks). We evaluate both the static Fisher structure (numerically) and the dynamic pairing implications (heuristically):
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-\item \emph{Why metallic domain walls evade Corollary~\ref{cor:S1a} without violating it.} The antiphase CDW bulk has gap $\Delta_{\mathrm{CDW}}$ and exponentially small near-Fermi weight, while the domain wall hosts $O(L)$ quasi-one-dimensional metallic states with local density of states $\rho_{\mathrm{wall}}(0) \sim 1/t$. Consequently, the volume-averaged near-Fermi fraction is $O(\tau/(Lt)) \ll \tau/U$ once $L \gtrsim U/t$. Even an array of walls at spacing $\xi_{\mathrm{wall}} \sim U/\tau$ saturates Corollary~\ref{cor:S1a}'s global bound $O(\tau/U)$ while keeping the local compressibility on each wall metallic. In a numerical $20\times 20$ torus check at $t=1.0, \Delta_{\mathrm{CDW}}=2.0, \tau=0.05$, the local diagonal compressibility on the wall is $8.68\times$ the bulk value, while the volume average is $0.1228 < U^{-1} = 0.5$.
-\item \emph{Why domain-wall coexistence defeats unresummed perturbation but likely does not falsify $\kB \Tpair \le C(t,U)\Omega$ (heuristic).} As demonstrated by Proposition~\ref{prop:O2}, macroscopic coexistence between metallic or wall configurations and gapped CDW bulk configurations immediately generates the $\Theta(V(\Omega/\tau)^2)$ extensive covariance in unresummed $P_s$-expansion perturbation theory. Physically, however, each isolated domain wall is a quasi-one-dimensional conductor; establishing true two-dimensional long-range pairing coherence at $T \gg \Omega$ requires transverse Josephson coupling between distinct walls across the CDW-gapped bulk, which is exponentially suppressed as $J_\perp \propto \exp(-\xi_{\mathrm{wall}}/\xi_{\mathrm{bulk}})$ when $\xi_{\mathrm{wall}} \sim U/\tau$ is large, whereas packing walls at spacing $O(1)$ forces $\tau \lesssim U$ and restores a conventional two-dimensional metal with weak-coupling Eliashberg scale $T_c \sim \Omega e^{-c/\lambda}$. This physical scaling picture is heuristic and unproved, but it explains why domain-wall coexistence obstructs the naive annealed expansion without providing a counterexample to a linear ceiling.
-\end{enumerate}
+A metallic strip between two gapped charge-density-wave (CDW) domains can have a large local electronic response while contributing little to the volume average. The finite-torus diagnostic in Appendix~\ref{app:diagnostics} illustrates that distinction. Whether such walls could sustain pairing across the two-dimensional system is a separate, heuristic question, not a counterexample to the ceiling.
 
 \section{What is not claimed and open problems}
 \label{sec:limits}
@@ -371,23 +273,114 @@ A natural candidate physical mechanism for evading Theorem~\ref{thm:S1} and Coro
 The results of this note are mathematical statements about model Hamiltonians, partition functions, and correlators. They are not experimental measurements, predictions for any material, or claims about a critical superconducting temperature. In particular:
 \begin{enumerate}[label=(\alph*),leftmargin=2.2em]
 \item No upper bound on $\Tpair$ for the spinful Holstein model is improved here, and the linear ceiling $\kB \Tpair \le C(t,U)\Omega$ remains open.
-\item Proposition~\ref{prop:O1} excludes uniform second-derivative and weighted-Fisher-norm closures, not every cancellation-preserving interpolation; Proposition~\ref{prop:O2} demonstrates an extensive coexistence covariance on a synthetic bimodal ensemble rather than proving phase coexistence in the true Holstein marginal $p_0(b_0)$.
-\item The finite-lattice, 16-dimensional Fock-space, and quadrature diagnostics in the supplement are numerical sanity checks only and do not substitute for the analytical proofs, which hold for every finite graph. The domain-wall physical coherence discussion in Section~\ref{sec:domainwall}(2) is heuristic.
+\item Proposition~\ref{prop:O1} excludes a uniform pointwise bound on the weighted square of the second derivative. It leaves open estimates that preserve cancellations or use more information about the measure. Proposition~\ref{prop:O2} gives extensive covariance for a synthetic bimodal ensemble, not phase coexistence in the Holstein marginal $p_0(b_0)$.
+\item The finite-lattice, 16-dimensional Fock-space, and quadrature diagnostics in the supplement check the analysis numerically; the proofs hold under their stated hypotheses. The discussion of coherence across domain walls in Appendix~\ref{app:diagnostics} is heuristic.
 \end{enumerate}
 
 The main open technical step suggested by Theorems~\ref{thm:S2}, \ref{thm:W2}, and~\ref{thm:C1} is to replace global Taylor expansion of $\log Z_{\dyn}(b_0)$ by a local cluster or decoupling argument under $p_{\dyn}(b_0)$ (for example, conditioning on local block events where $S_0$ is separated from $1$ or directly comparing $\chi_{b_0}$ and $\chi_{b_0}^{\cond}$) so that extensive $R'_{b_0}(0)$ fluctuations never couple globally to $S_0$ across $V$ sites.
 
 \appendix
-\section{Proofs of the main estimates}
+\section{Model, supporting estimates, and proofs}
 \label{app:proofs}
 
-\noindent\emph{Proofs of Theorems~\ref{thm:S1}, \ref{thm:S2}, \ref{thm:W1}, \ref{thm:W2}, and~\ref{thm:C1}.}
+\subsection{Hamiltonian, Matsubara split, and observables}
+
+Let $\Lambda$ be any finite simple graph with $V = |\Lambda|$ vertices (for example the one-dimensional ring $\Z/L\Z$ or the two-dimensional square torus $(\Z/L\Z)^2$). Set $\hbar = \kB = 1$, $\tau = \beta^{-1} > 0$, hopping $t \ge 0$, chemical potential $\mu \in \R$, phonon frequency $\Omega = \sqrt{K/M} > 0$, electron-phonon relaxation energy $U = F^2/K > 0$, and optional on-site Hubbard interaction $U_0 \in \R$. On the fermionic-phononic Hilbert space $\mathcal{F} \otimes \mathcal{H}_{\ph}$, the Holstein-Hubbard Hamiltonian is
+\begin{equation}
+H = H_{\el} + \sum_{x \in \Lambda} \left[\frac{P_x^2}{2M} + \frac{K X_x^2}{2} - F X_x (n_x - 1)\right],
+\label{eq:H}
+\end{equation}
+where $n_{x\sigma} = c_{x\sigma}^\dagger c_{x\sigma}$, $n_x = n_{x\uparrow} + n_{x\downarrow}$, $N = \sum_{x\in\Lambda} n_x$, $[X_x, P_y] = i\delta_{xy}$, and
+\begin{equation}
+H_{\el} = -t \sum_{\langle x,y\rangle, \sigma\in\{\uparrow,\downarrow\}} \left(c_{x\sigma}^\dagger c_{y\sigma} + \mathrm{h.c.}\right) - \mu N + U_0 \sum_{x \in \Lambda} \left(n_{x\uparrow}-\tfrac{1}{2}\right)\left(n_{x\downarrow}-\tfrac{1}{2}\right).
+\label{eq:Hel}
+\end{equation}
+For $U_0 = 0$, the single-spin static Hamiltonian at static field $b = (b_x)_{x\in\Lambda} \in \R^V$ is the $V \times V$ real symmetric matrix
+\begin{equation}
+h_b := -t A_\Lambda - \diag(\mu + b),
+\label{eq:hb}
+\end{equation}
+where $(A_\Lambda)_{xy} = \mathbf{1}_{\{x\sim y\}}$ is the adjacency matrix of $\Lambda$. Decomposing the imaginary-time phonon coordinate as $X_x(u) = \beta^{-1/2} X_{0,x} + \sum_{n \neq 0} \widetilde{X}_{n,x} e^{-i\nu_n u}$ with Matsubara frequencies $\nu_n = 2\pi n \tau$ and defining the energy-dimensioned static field $b_0 := F \beta^{-1/2} X_0 \in \R^V$ and dynamic field $b_{\dyn}(u) := F(X(u) - \beta^{-1/2}X_0)$ ($\int_0^\beta b_{\dyn}(u)\,du = 0$), the free-phonon Euclidean action takes the form
+\begin{equation}
+S_{\ph}[b_0, b_{\dyn}] = \frac{\beta |b_0|^2}{2U} + \sum_{n \ge 1} \frac{\beta (\nu_n^2 + \Omega^2)}{U \Omega^2} |b_n|^2,
+\qquad b_n := \frac{1}{\beta}\int_0^\beta b_{\dyn}(u) e^{i\nu_n u}\,du \in \C^V.
+\label{eq:Sph}
+\end{equation}
+In Matsubara space the nonzero-frequency covariance is $\E_{\dyn}[b_{n,x} b_{-m,y}] = \tau U_n \delta_{nm}\delta_{xy}$ (each complex mode $b_{n,x} = \xi_{n,x} + i\eta_{n,x}$ has two independent real components of variance $\frac{1}{2}\tau U_n$), equivalently
+\begin{equation}
+\E_{\dyn}[b_{\dyn,x}(u) b_{\dyn,y}(0)] = \sum_{n\neq 0} \tau U_n e^{-i\nu_n u}\delta_{xy} = 2\sum_{n \ge 1} \tau U_n \cos(\nu_n u)\delta_{xy}, \qquad U_n := \frac{U\Omega^2}{\nu_n^2 + \Omega^2},
+\label{eq:Un}
+\end{equation}
+consistent with the harmonic-oscillator variance $F^2\langle X(0)^2\rangle = \frac{U\Omega}{2}\coth(\frac{\beta\Omega}{2}) = \tau U + 2\sum_{n\ge 1}\tau U_n$.
+
+Introducing a scaling parameter $s \in [0,1]$ multiplying the dynamic phonon propagator ($U_n \mapsto s U_n$), the static ensemble ($s=0$) has probability density
+\begin{equation}
+p_0(b) = Z_0^{-1} e^{-\Phi_0(b)/\tau}, \qquad \Phi_0(b) := \frac{|b|^2}{2U} - \tau \log Z_{\el,0}(b), \qquad Z_{\el,0}(b) := \Tr e^{-\beta H_{\el}(b)},
+\label{eq:p0}
+\end{equation}
+with $H_{\el}(b) := H_{\el} - \sum_{x\in\Lambda} b_x (n_x - 1)$. The trace is over the chosen electronic ensemble, $\mathcal{F}$ or $\mathcal{F}_N$. In the grand-canonical ensemble at $U_0=0$, $Z_{\el,0}(b) = e^{-\beta \sum_x b_x} \det(I + e^{-\beta h_b})^2 > 0$.
+
+The singlet pair operator is $\Delta_x := c_{x\downarrow} c_{x\uparrow}$, and the equal-time pair structure factor at dynamic coupling $s \in [0,1]$ is
+\begin{equation}
+S_s := \frac{1}{V} \sum_{x,y \in \Lambda} \langle \Delta_x \Delta_y^\dagger \rangle_s, \qquad S_\Omega := S_{s=1}.
+\label{eq:Ss}
+\end{equation}
+At fixed static field $b$ ($s = 0$) in the grand-canonical pure Holstein model ($U_0=0$), Wick's theorem gives $\langle \Delta_x \Delta_y^\dagger \rangle_{b,0} = (Q_b)_{xy}^2$, where the normalized pair-minor matrix (particle-hole-reversed Green's matrix) is
+\begin{equation}
+Q_b := (I + e^{-\beta h_b})^{-1} = I - f_\tau(h_b) = q_\tau(h_b), \qquad f_\tau(\varepsilon) := \frac{1}{1+e^{\beta\varepsilon}}, \quad q_\tau(\varepsilon) := 1 - f_\tau(\varepsilon) = \frac{1}{1+e^{-\beta\varepsilon}}.
+\label{eq:Qb}
+\end{equation}
+Since $0 \preceq Q_b \preceq I$, every static field satisfies $S_0(b) = \frac{1}{V}\sum_{x,y}(Q_b)_{xy}^2 = \frac{1}{V}\Tr(Q_b^2) \le 1$, and $\sum_y \langle \Delta_x \Delta_y^\dagger\rangle_{b,0} = (Q_b^2)_{xx} \le 1$. Throughout, $\Tpair$ denotes the model pair-decay temperature defined by exponential decay of $\langle \Delta_x^\dagger \Delta_y \rangle$ uniformly in volume and chemical potential as in \cite{rens2026barriers2}, never a measured transition temperature.
+
+\subsection{Supporting estimates and remarks}
+\begin{corollary}[Uniform-shift spectral bound and ensemble contrast]
+\label{cor:S1a}
+Under the hypotheses of Theorem~\ref{thm:S1}, testing \eqref{eq:S1} on $v = \mathbf{1} = (1,\dots,1)^T$ gives:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item In the grand-canonical ensemble at $U_0 = 0$, $\mathbf{1}^T \chi_b \mathbf{1} = 2\beta \Tr[f_\tau(h_b)q_\tau(h_b)] = 2\Tr[-f_\tau'(h_b)]$, so
+\begin{equation}
+2 \E_0 \Tr[-f_\tau'(h_b)] \le \frac{V}{U},
+\label{eq:S1a_trace}
+\end{equation}
+and for every $a > 0$, since $-f_\tau'(\varepsilon) = \frac{1}{4\tau \cosh^2(\varepsilon/(2\tau))} \ge \frac{1}{4\tau \cosh^2(a/2)}\mathbf{1}_{\{|\varepsilon| \le a\tau\}}$,
+\begin{equation}
+\frac{1}{V} \E_0 \Tr\mathbf{1}_{\{|h_b| \le a\tau\}} \le 2\cosh^2(a/2)\,\frac{\tau}{U}.
+\label{eq:S1a_proj}
+\end{equation}
+\item In a fixed-$N$ canonical sector, $\sum_{x\in\Lambda}(n_x - 1) = N - V$ is a c-number, so $\mathbf{1}^T \chi_b^{\can} \mathbf{1} \equiv 0$ identically: \eqref{eq:S1} holds trivially along $v = \mathbf{1}$ ($0 \le V/U$) and yields no near-Fermi projector bound \eqref{eq:S1a_proj}. However, orthogonal and single-site directions ($v \perp \mathbf{1}$ or $v = e_z$) remain nontrivial and satisfy $\E_0[(\chi_b^{\can})_{zz}] \le U^{-1}$.
+\end{enumerate}
+\end{corollary}
+\begin{theorem}[Weighted Fisher inequality]
+\label{thm:W1}
+Let $p(b) = Z^{-1} e^{-\Phi(b)/\tau}$ be either the static marginal $p_0(b)$ under Theorem~\ref{thm:S1} (with $\chi_b^{\mathrm{eff}} = \chi_b$, $\Phi = \Phi_0$) or the finite-$\Omega$ conditional marginal $p_{\dyn}(b_0)$ under Theorem~\ref{thm:S2} (grand-canonical, $U_0\le0$, with $\chi_b^{\mathrm{eff}} = \chi_{b_0}^{\cond}$ and $\Phi = \Phi_{\dyn}$). For every direction $v \in \R^V$ and every $C^1$ matrix-valued (or scalar) observable $F: \R^V \to \C^{r \times s}$ of polynomial growth with polynomially bounded $v\cdot\nabla F$,
+\begin{equation}
+\E\bigl[\|F\|_{\HS}^2\, v^T \chi_b^{\mathrm{eff}} v\bigr]
+\le \frac{|v|^2}{U}\E\bigl[\|F\|_{\HS}^2\bigr] + \tau\,\E\bigl[\|v\cdot\nabla F\|_{\HS}^2\bigr],
+\label{eq:W1}
+\end{equation}
+with exact equality when the nonnegative defect $\frac{1}{\tau}\E[\|F(v\cdot\nabla\Phi) - \tau(v\cdot\nabla F)\|_{\HS}^2]$ is retained on the left-hand side for real scalar or real matrix-valued $F$.
+\end{theorem}
+\begin{remark}[Fixed-particle-number finite-frequency extension]
+The proof of Theorem~\ref{thm:S2} uses a determinant square for the full-Fock conditional partition function. Along a Trotter path, the single-spin propagator is a product of positive-definite factors but need not be positive definite itself. The square does not establish positivity of each fixed-$N$ coefficient or of the integrated fixed-$N$ marginal. A uniform shift at fixed $N$ adds a scalar to the Hamiltonian, so $\mathbf{1}^T\chi_{b_0}^{\cond}\mathbf{1}=0$ wherever the response is defined. The finite-frequency single-site bound at fixed $N$ remains open. This is a gap in the proof, not a counterexample.
+\end{remark}
+\begin{remark}[Repulsive Hubbard sign failure and comparison with prior literature]
+\label{rem:S2_compare}
+For $U_0 > 0$, the identity $U_0(n_{x\uparrow}-\frac{1}{2})(n_{x\downarrow}-\frac{1}{2}) = +\frac{U_0}{2}(n_x-1)^2 - \frac{U_0}{4}$ has the opposite sign. Decoupling introduces an imaginary scalar field or couples to $(n_{x\uparrow} - n_{x\downarrow})$ and breaks $h_\uparrow = h_\downarrow$ spin-square factorization. Individual real-path traces can be negative: in the supplement's 3-site triangle check at $U_0 = 10$, $N_\uparrow = 2$, $N_\downarrow = 1$, $4/120$ sampled paths have negative trace. A spin square therefore does not guarantee positivity for repulsive models in general outside bipartite half filling.
+
+Miyao's susceptibility theorem \cite{miyao2017} extends Gaussian domination under repulsive positivity assumptions to bound the charge susceptibility by $O(1/U_{\mathrm{eff}})$ (an $\Omega$-independent upper bound on charge fluctuations, not on pair order or $O(\Omega)$), while his Pirogov-Sinai stability theorem \cite{miyao2024} requires a lower frequency bound $\Omega \ge \Omega_*$ that excludes $\Omega \downarrow 0$. Perturbative static-resonance estimates at small hopping $t/U \ll 1$ and $\Omega \le \tau \le U/16$ collapse into the strong-coupling $t^2/U$ regime \cite{rens2026strong}. Theorems~\ref{thm:S1} and~\ref{thm:S2} are nonperturbative in $t/U$, independent of graph dimension and ball growth, and valid for all $\tau>0$ under their respective hypotheses. Theorem~\ref{thm:S1} applies to $p_0$; Theorem~\ref{thm:S2} applies directly to $p_{\dyn}$ at every $\Omega>0$. The finite-frequency estimate does not directly bound the bare static density of states $\Tr[-f_\tau'(h_{b_0})]$ under $p_{\dyn}$, because $\chi_{b_0}^{\cond}$ is not $\chi_{b_0}$, or bound the full pair structure factor $S_\Omega$.
+\end{remark}
+\begin{remark}[Contrast with unnormalized determinant minors]
+\label{rem:unnorm}
+An unnormalized minor $\widetilde{M}_{xy}(b) := Z_{\el,0}(b)^{1/2} (Q_b)_{xy}$ acquires the partition-function gradient $\partial_v \log Z_{\el,0}^{1/2} = \frac{\beta}{2} \langle v\cdot(n - 1)\rangle_{b,0}$. The weighted square of this term alone is $\frac{1}{4\tau}|\langle v\cdot(n-1)\rangle_{b,0}|^2|\widetilde M_{xy}|^2$. Its coefficient relative to $|\widetilde M_{xy}|^2$ is of order $\tau^{-1}$ if the directional density stays bounded away from zero as $\tau\downarrow0$. This does not give the same asymptotic for the full derivative, which includes the derivative of $Q_b$ and depends on the minor's size. The supplement illustrates the loss on a 4-site ring at $\mu=1$.
+\end{remark}
+
+\subsection{Proofs of the main estimates}
 \begin{proof}[Proof of Theorem~\ref{thm:S1} and Corollary~\ref{cor:S1a}]
 On the finite-dimensional Hilbert space $\mathcal{F}$ (or $\mathcal{F}_N$), $\dim \mathcal{F} = 4^V < \infty$, $Z_{\el,0}(b) > 0$ is $C^\infty$ in $b \in \R^V$, and $0 \le n_x \le 2$ gives $\|n_x - 1\|_{\op} = 1$. Hence for every $b \in \R^V$,
 \[
 |\langle n_x - 1 \rangle_{b,0}| \le 1, \qquad Z_{\el,0}(b) \le 4^V e^{\beta(\|H_{\el}\|_{\op} + |b|_1)}, \qquad 0 \preceq \chi_b \preceq \beta V I,
 \]
-where the upper bound on $\chi_b$ follows from Bogoliubov-Duhamel convexity, $v^T \chi_b v \le \beta \Var_{b,0}(v\cdot(n-1)) \le \beta \|v\cdot(n-1)\|_{\op}^2 \le \beta |v|_1^2 \le \beta V |v|^2$ (for $U_0 = 0$, free-fermion perturbation gives $\chi_b \preceq \frac{\beta}{2} I$). Consequently,
+where the upper bound on $\chi_b$ follows from Bogoliubov-Duhamel convexity, $v^T \chi_b v \le \beta \Var_{b,0}(v\cdot(n-1)) \le \beta \|v\cdot(n-1)\|_{\op}^2 \le \beta |v|_1^2 \le \beta V |v|^2$ (in the grand-canonical ensemble at $U_0=0$, free-fermion perturbation gives $\chi_b \preceq \frac{\beta}{2} I$). Consequently,
 \[
 \Phi_0(b) \ge \frac{|b|^2}{2U} - |b|_1 - \tau\bigl(\log 4^V + \beta \|H_{\el}\|_{\op}\bigr), \qquad |\nabla \Phi_0(b)| \le \frac{|b|}{U} + \sqrt{V}.
 \]
@@ -398,15 +391,14 @@ Thus $p_0(b)$ and $(\nabla \Phi_0(b)) p_0(b)$ decay as $O(|b|\exp(-|b|^2/(2U\tau
 Since $\nabla \Phi_0(b)_x = \frac{b_x}{U} - \langle n_x - 1\rangle_{b,0}$, differentiating again gives $\Hess\Phi_0(b) = U^{-1} I - \chi_b$, proving \eqref{eq:S1}. Shifting $b \mapsto b + \lambda\mathbf{1}$ multiplies $Z_{\el,0}(b)$ by $e^{\beta \lambda (N-V)}$ inside the trace because $[N, H_{\el}(b)] = 0$, so $\mathbf{1}^T \chi_b \mathbf{1} = \beta \Var_{b,0}(N)$. In the grand-canonical $U_0=0$ ensemble, $\Var_{b,0}(N)$ equals $2\sum_{a=1}^V f_\tau(\varepsilon_a(b)) q_\tau(\varepsilon_a(b)) = 2\tau\Tr[-f_\tau'(h_b)]$, giving \eqref{eq:S1a_trace} and \eqref{eq:S1a_proj}; in fixed-$N$ sectors, $\Var_{b,0}(N) \equiv 0$.
 \end{proof}
 
-\noindent\emph{Proof of Theorem~\ref{thm:S2}.}
-\begin{proof}
-(i) For $U_0 \le 0$, the exact spin-occupation identity $2(n_{x\uparrow}-\frac{1}{2})(n_{x\downarrow}-\frac{1}{2}) = (n_x - 1)^2 - \frac{1}{2}$ (valid on $n_{x\sigma}\in\{0,1\}$) rewrites $U_0(n_{x\uparrow}-\frac{1}{2})(n_{x\downarrow}-\frac{1}{2}) = -\frac{|U_0|}{2}(n_x - 1)^2 + \frac{|U_0|}{4}$. Decoupling $-\frac{|U_0|}{2}(n_x - 1)^2$ via a real Hubbard-Stratonovich field $\eta_x(u)$ at $M$ Trotter slices $\Delta\tau = \beta/M$ with total real site field $w_m = b_0 + b_{\dyn,m} + \eta_m \in \R^V$ makes the spin-$\uparrow$ and spin-$\downarrow$ single-spin matrices equal to the identical real symmetric matrix $h_{w_m}$ of \eqref{eq:hb}. The electronic trace therefore factors as a square:
+\begin{proof}[Proof of Theorem~\ref{thm:S2}]
+(i) For $U_0 \le 0$, the exact spin-occupation identity $2(n_{x\uparrow}-\frac{1}{2})(n_{x\downarrow}-\frac{1}{2}) = (n_x - 1)^2 - \frac{1}{2}$ (valid on $n_{x\sigma}\in\{0,1\}$) gives the onsite term $-\frac{|U_0|}{2}(n_x - 1)^2 + \frac{|U_0|}{4}$. At $M$ Trotter slices $\Delta\tau = \beta/M$, split the hopping and onsite evolution and decouple the quadratic onsite term by a real Gaussian field $\eta_m$. With total site field $w_m = b_0 + b_{\dyn,m} + \eta_m$, each spin has the same real one-slice propagator $B_m=e^{\Delta\tau t A_\Lambda}e^{\Delta\tau\diag(\mu+w_m)}$. Thus the trace of the decoupled product at fixed $(b_{\dyn},\eta)$ is
 \[
-\Tr_{\mathcal{F}} \prod_{m=1}^M e^{-\Delta\tau H_{\el}(w_m)} = e^{-\Delta\tau \sum_{m,x} w_{m,x} - \beta V |U_0|/4} \left[\det\!\left(I + \prod_{m=1}^M e^{-\Delta\tau h_{w_m}}\right)\right]^2 \ge 0.
+e^{-\Delta\tau \sum_{m,x} w_{m,x} - \beta V |U_0|/4} \left[\det\!\left(I + \prod_{m=1}^M B_m\right)\right]^2 \ge 0.
 \]
-At the zero path $b_{\dyn} \equiv 0, \eta \equiv 0$, $e^{-\beta h_{b_0}} \succ 0$ so the determinant is at least $1 > 0$. By continuity and strictly positive Gaussian weights on $(b_{\dyn}, \eta)$, $Z_{\cond}^{(M)}(b_0) > 0$ for every $M$ and $b_0 \in \R^V$. Passing $M \to \infty$ (Trotter-Kato convergence on the finite-dimensional electronic space coupled to massive harmonic modes with $\Omega > 0$) preserves $Z_{\cond}(b_0) > 0$ by Jensen/Peierls-Bogoliubov lower bounds around the free harmonic ground state.
+Average over $\eta$ and take the Trotter limit at each continuous $b_{\dyn}$. The resulting interacting electronic trace is nonnegative. It depends continuously on $b_{\dyn}$ in the integrated norm by Duhamel's formula in finite dimension. At $b_{\dyn}=0$ it is the positive static trace $Z_{\el,0}(b_0)$, so it stays positive in a neighborhood of that path. The centered phonon Gaussian on continuous zero-mean loops gives positive probability to every neighborhood of zero. Its average therefore yields $Z_{\cond}(b_0)>0$.
 
-(ii) Note carefully that on general graphs in $d \ge 2$, individual auxiliary-field paths need not preserve pointwise positive definiteness of $\chi_{b_0}^{\cond}$ (whereas worldline positivity gives $\chi_{b_0}^{\cond} \succeq 0$ pointwise on 1D chains and trees). Importantly, \eqref{eq:S2} does not require $\chi_{b_0}^{\cond} \succeq 0$ pointwise. Rather than estimating pathwise second derivatives, we bound $Z_{\cond}(b_0)$ and $\nabla Z_{\cond}(b_0)$ directly via trace-norm estimates on $\mathcal{F}$ ($\dim \mathcal{F} = 4^V$), keeping the bounded Hubbard operator inside $H_{\el}$. At $M$ Trotter slices $\Delta\tau = \beta/M$ with $w_m = b_0 + b_{\dyn,m}$, Duhamel expansion and $\|A_1\cdots A_M\|_1 \le 4^V \prod_{j=1}^M \|A_j\|_{\op}$ yield
+(ii) The identity \eqref{eq:S2} does not require pointwise positivity of $\chi_{b_0}^{\cond}$. In a nonnegative worldline representation with linear density sources, convexity follows from the variance of the integrated density, but the argument here does not assume such a representation. We bound $Z_{\cond}(b_0)$ and $\nabla Z_{\cond}(b_0)$ directly via trace-norm estimates on $\mathcal{F}$ ($\dim \mathcal{F} = 4^V$), keeping the bounded Hubbard operator inside $H_{\el}$. At $M$ Trotter slices $\Delta\tau = \beta/M$ with $w_m = b_0 + b_{\dyn,m}$, Duhamel expansion and $\|A_1\cdots A_M\|_1 \le 4^V \prod_{j=1}^M \|A_j\|_{\op}$ yield
 \[
 \left\|\partial_{b_{0,x}} \prod_{m=1}^M e^{-\Delta\tau H_{\el}(w_m)}\right\|_1 \le \beta \cdot 4^V \exp\!\left(\beta\|H_{\el}\|_{\op} + \beta |b_0|_1 + \frac{\beta}{M}\sum_{m=1}^M |b_{\dyn,m}|_1\right),
 \]
@@ -414,6 +406,7 @@ since $\|n_x - 1\|_{\op} = 1$. Because the Gaussian integral of $\exp(\int_0^\be
 \[
 0 < Z_{\cond}(b_0) \le C\, e^{\beta |b_0|_1}, \qquad |\nabla_{b_0} Z_{\cond}(b_0)| \le \beta \sqrt{V}\, C\, e^{\beta |b_0|_1}.
 \]
+Repeated Duhamel insertions give bounds with a factor $\beta$ for each further site derivative and the same exponential envelope, so the phonon average is smooth in $b_0$.
 Consequently,
 \begin{align*}
 \bigl|(\nabla \Phi_{\dyn}(b_0))\, p_{\dyn}(b_0)\bigr|
@@ -425,9 +418,8 @@ which decays super-exponentially as $|b_0| \to \infty$. Applying the divergence 
 (iii) Shifting $b_0 \mapsto b_0 + \lambda \mathbf{1}$ shifts $\mu \mapsto \mu + \lambda$ inside $H_{\el}$, so $\mathbf{1}^T \chi_{b_0}^{\cond} \mathbf{1} = \partial_\mu \langle N \rangle_{b_0}^{\cond} = \beta \Var_{b_0}^{\cond}(N)$, giving \eqref{eq:S2_comp}.
 \end{proof}
 
-\noindent\emph{Proof of Theorem~\ref{thm:W1}.}
-\begin{proof}
-For a real-valued $C^1$ scalar function $f: \R^V \to \R$ of polynomial growth with polynomially bounded $\nabla f$, super-exponential decay of $p(b)$ and $\nabla\Phi(b) p(b)$ permits integrating $\nabla \cdot (f(b)^2 (\nabla\Phi(b)) p(b))$ along $v$ by parts:
+\begin{proof}[Proof of Theorem~\ref{thm:W1}]
+For a real-valued $C^1$ scalar function $f: \R^V \to \R$ of polynomial growth with polynomially bounded $v\cdot\nabla f$, super-exponential decay of $p(b)$ and $\nabla\Phi(b) p(b)$ permits integrating $v\cdot\nabla (f(b)^2 (v\cdot\nabla\Phi(b)) p(b))$ by parts:
 \[
 0 = \int_{\R^V} v\cdot\nabla\bigl(f^2 (v\cdot\nabla\Phi)\,p\bigr)\,db
 = \E\bigl[f^2\, v^T(\Hess\Phi)v\bigr] + \E\bigl[2f (v\cdot\nabla f)(v\cdot\nabla\Phi)\bigr] - \frac{1}{\tau}\E\bigl[f^2 (v\cdot\nabla\Phi)^2\bigr].
@@ -440,8 +432,7 @@ Substituting $\Hess\Phi = U^{-1} I - \chi_b^{\mathrm{eff}}$ and completing the s
 Applying this to the real and imaginary parts of each entry $F_{ij}(b)$ and summing over $(i,j)$ yields \eqref{eq:W1}.
 \end{proof}
 
-\noindent\emph{Proof of Theorem~\ref{thm:W2}.}
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:W2}]
 Since $h_b = -tA_\Lambda - \diag(\mu + b)$, $\partial_v h_b = -\diag(v)$. Let $\{(\varepsilon_a, |\psi_a\rangle)\}_{a=1}^V$ be an orthonormal eigenbasis of $h_b$, and set $v_{ac} := \langle \psi_a | \diag(v) | \psi_c \rangle$. By the Daletskii-Krein spectral divided-difference formula \cite{daletskii1965} for $Q_b = q_\tau(h_b)$,
 \[
 (\partial_v Q_b)_{ac} = (-v_{ac}) \frac{q_\tau(\varepsilon_a) - q_\tau(\varepsilon_c)}{\varepsilon_a - \varepsilon_c} = -v_{ac}\, K(\varepsilon_a, \varepsilon_c),
@@ -462,9 +453,8 @@ Multiplying by $|v_{ac}|^2$ and summing over $a, c$ using unitary invariance of 
 proving \eqref{eq:W2_pointwise}. Taking expectations under $p_0$ and applying \eqref{eq:S1} gives \eqref{eq:W2_grad}, and summing Theorem~\ref{thm:W1} \eqref{eq:W1} over $F = (Q_b)_{xy}$ divided by $V$ yields \eqref{eq:W2_weighted}.
 \end{proof}
 
-\noindent\emph{Proof of Theorem~\ref{thm:C1}.}
-\begin{proof}
-(i) Expand $\langle \Delta_x \Delta_y^\dagger \rangle_{b_0, s} = \frac{\langle \Delta_x \Delta_y^\dagger \, e^{-S_{\mathrm{int}}(s)} \rangle_{b_0,0}}{\langle e^{-S_{\mathrm{int}}(s)}\rangle_{b_0,0}}$ to first order in $s$, where a single dynamic contraction $-\frac{1}{2}\int_0^\beta du_1 \int_0^\beta du_2 \sum_z D(u_1-u_2)(n_z(u_1)-1)(n_z(u_2)-1)$ with physical covariance \eqref{eq:Un}, $D(u) = -\sum_{n\neq 0}\tau U_n e^{-i\nu_n u}$, contracts two density vertices with $\Delta_x(0)\Delta_y^\dagger(0)$. Disconnected bubble and Hartree tadpole terms cancel against the denominator. In the real orthonormal eigenbasis $\{(\varepsilon_a, |\psi_a\rangle)\}$ of $h_{b_0}$, the free imaginary-time Green's function is $\mathcal{G}_0(u) = \sum_a |\psi_a\rangle\langle\psi_a| e^{-\varepsilon_a u} [\mathbf{1}_{u>0} q_a - \mathbf{1}_{u \le 0} f_a]$:
+\begin{proof}[Proof of Theorem~\ref{thm:C1}]
+(i) Expand $\langle \Delta_x \Delta_y^\dagger \rangle_{b_0, s} = \frac{\langle \Delta_x \Delta_y^\dagger \, e^{-S_{\mathrm{int}}(s)} \rangle_{b_0,0}}{\langle e^{-S_{\mathrm{int}}(s)} \rangle_{b_0,0}}$ to first order in $s$, with imaginary-time ordering understood. The single dynamic contraction $-\frac{1}{2}\int_0^\beta du_1 \int_0^\beta du_2 \sum_z D(u_1-u_2)(n_z(u_1)-1)(n_z(u_2)-1)$ uses $D(u)=-\sum_{n\neq0}\tau U_n e^{-i\nu_n u}$, the negative of the covariance in \eqref{eq:Un} for a single site. It contracts two density vertices with $\Delta_x(0)\Delta_y^\dagger(0)$. Disconnected bubble and Hartree tadpole terms cancel against the denominator. In the real orthonormal eigenbasis $\{(\varepsilon_a, |\psi_a\rangle)\}$ of $h_{b_0}$, the free imaginary-time Green's function is $\mathcal{G}_0(u) = \sum_a |\psi_a\rangle\langle\psi_a| e^{-\varepsilon_a u} [\mathbf{1}_{u>0} q_a - \mathbf{1}_{u \le 0} f_a]$:
 \begin{itemize}[leftmargin=1.8em]
 \item The vertex contraction (one density vertex on spin-$\uparrow$ and one on spin-$\downarrow$, with two identical assignments canceling the $\frac{1}{2}$) sums over $x,y \in \Lambda$ by completeness, yielding
 \begin{align*}
@@ -477,7 +467,7 @@ where $\mathcal{I}_{ac}(\nu_n) = \int_0^\beta e^{i\nu_n u} (-f_a e^{\varepsilon_
 
 (ii) By \eqref{eq:chi_spectral} summed over $v = e_z$, $\frac{1}{V}\sum_{z\in\Lambda} (\chi_{b_0})_{zz} = \frac{2\beta}{V} \sum_{a,c} W_{ac} K_1(x_a, x_c)$ where $x_a = \beta\varepsilon_a$, $d = x_c - x_a$, $w_n = 2\pi n$, and $K_1(x_a, x_c) = \frac{f_a - f_c}{d} > 0$. Using $U_n \le \frac{U\Omega^2}{\nu_n^2} = \frac{U\Omega^2}{\tau^2 w_n^2}$:
 \begin{itemize}[leftmargin=1.8em]
-\item For the vertex term, $\frac{\tau (f_a - f_c)^2}{(\varepsilon_a - \varepsilon_c)^2 + \nu_n^2} = \beta K_1(x_a, x_c) \frac{|d|\,|f_a - f_c|}{d^2 + w_n^2} \le \beta K_1(x_a, x_c) \frac{1}{2w_n}$ because $|f_a - f_c| \le 1$ and $\frac{|d|}{d^2 + w_n^2} \le \frac{1}{2w_n}$. Multiplying by $2$, dividing by $2$ from $\sum_z \chi_{zz} = \frac{2\beta}{V}\sum W_{ac} K_1$, and summing $\sum_{n\ge 1} \frac{1}{2w_n^3} = \frac{\zeta(3)}{16\pi^3}$ proves the first bound in \eqref{eq:C1_pointwise_parts}.
+\item For the vertex term, $\frac{\tau (f_a - f_c)^2}{(\varepsilon_a - \varepsilon_c)^2 + \nu_n^2} = \beta K_1(x_a, x_c) \frac{|d|\,|f_a - f_c|}{d^2 + w_n^2} \le \beta K_1(x_a, x_c) \frac{1}{2w_n}$ because $|f_a - f_c| \le 1$ and $\frac{|d|}{d^2 + w_n^2} \le \frac{1}{2w_n}$. The factor $2\beta/V$ from the vertex bound is the same as in the volume-averaged response above. Summing $\sum_{n\ge 1} \frac{1}{2w_n^3} = \frac{\zeta(3)}{16\pi^3}$ proves the first bound in \eqref{eq:C1_pointwise_parts}.
 \item For the self-energy term, rescaling $d_{ca} = \tau d$, $\nu_n = \tau w_n$ and symmetrizing $a \leftrightarrow c$ in $W_{ac} = W_{ca}$ turns $q_a [\cdots]$ into
 \[
 \frac{\beta^2}{2}\left[-\frac{(f_a - f_c)^2 (d^2 - w_n^2)}{(d^2 + w_n^2)^2} + \frac{d\,(g(x_c) - g(x_a))}{d^2 + w_n^2}\right], \qquad g(x) := f_1(x)(1 - f_1(x))^2.
@@ -492,7 +482,7 @@ Direct differentiation gives $\frac{g'(x)}{f_1'(x)} = \frac{-f_1 q_1^3 + 2 f_1^2
 The obstruction statements below are deliberately narrow: they rule out specific proposed closures and do not prove that a frequency-linear pairing ceiling is impossible.
 \begin{proposition}[Obstruction O1: Second-order non-Ward divergence]
 \label{prop:O1}
-Let $\Lambda = (\Z/L\Z)^2$ with $t > 0$, $\mu \in (-4t, 4t)$ inside the band, and $b_0 = 0$, where $h_0$ has smooth density of states $\rho(\varepsilon) = \rho(0) + o(1)$ near $\varepsilon = 0$ for $L \gg t/\tau$. For the first-derivative minor $F(b) = \partial_{\mathbf{1}} Q_b = -\beta f_\tau(h_b) q_\tau(h_b)$, Theorem~\ref{thm:W2} bounds $\frac{\tau}{V}\|\partial_{\mathbf{1}} Q_0\|_{\HS}^2 \le \frac{1}{8V}\mathbf{1}^T\chi_0\mathbf{1} \sim \frac{1}{4}\rho(0) = O(1)$, whereas the second derivative diverges as $\tau^{-2}$:
+In the grand-canonical pure Holstein model ($U_0=0$), let $\Lambda = (\Z/L\Z)^2$ with $t > 0$, $\mu \in (-4t, 4t)$ inside the band, and $b_0 = 0$, where $h_0$ has smooth density of states $\rho(\varepsilon) = \rho(0) + o(1)$ near $\varepsilon = 0$ for $L \gg t/\tau$. For the first-derivative minor $F(b) = \partial_{\mathbf{1}} Q_b = -\beta f_\tau(h_b) q_\tau(h_b)$, Theorem~\ref{thm:W2} bounds $\frac{\tau}{V}\|\partial_{\mathbf{1}} Q_0\|_{\HS}^2 \le \frac{1}{8V}\mathbf{1}^T\chi_0\mathbf{1} \sim \frac{1}{4}\rho(0) = O(1)$, whereas the weighted squared norm of the second derivative diverges as $\tau^{-2}$:
 \begin{align}
 \frac{\tau}{V}\bigl\|\partial_{\mathbf{1}}(\partial_{\mathbf{1}} Q_0)\bigr\|_{\HS}^2
 &= \frac{\tau}{V} \sum_{k} \bigl[\beta^2 f_\tau(\varepsilon_k) q_\tau(\varepsilon_k)(1 - 2f_\tau(\varepsilon_k))\bigr]^2 \nonumber\\
@@ -502,7 +492,7 @@ Let $\Lambda = (\Z/L\Z)^2$ with $t > 0$, $\mu \in (-4t, 4t)$ inside the band, an
 \end{align}
 \end{proposition}
 \begin{proof}
-Differentiating $f_\tau(\varepsilon) q_\tau(\varepsilon)$ twice in $\mu$ and substituting $u = f_1(x)$ ($du = -u(1-u)\,dx$) yields $\int_{-\infty}^\infty [f_1(x)(1-f_1(x))(1-2f_1(x))]^2 dx = \int_0^1 u(1-u)(1-2u)^2\,du = \frac{1}{30}$.
+Differentiating $Q_b$ twice in the uniform-shift direction and substituting $u = f_1(x)$ ($du = -u(1-u)\,dx$) yields $\int_{-\infty}^\infty [f_1(x)(1-f_1(x))(1-2f_1(x))]^2 dx = \int_0^1 u(1-u)(1-2u)^2\,du = \frac{1}{30}$.
 \end{proof}
 \begin{proposition}[Obstruction O2: Extensive coexistence covariance under $P_s$ reweighting]
 \label{prop:O2}
@@ -511,16 +501,38 @@ Expanding the normalized dynamic expectation $S_s = \E_{P_s}[S_s(b_0)]$ around $
 \left.\frac{d S_s}{ds}\right|_{s=0} = \E_0\bigl[\Delta S^{(1)}(b_0)\bigr] + \Cov_0\!\left(S_0(b_0),\; R'_{b_0}(0)\right).
 \label{eq:O2_id}
 \end{equation}
-For any synthetic bimodal static distribution $p_0 = \frac{1}{2}\delta_{b^{(1)}} + \frac{1}{2}\delta_{b^{(2)}}$ (or a narrowly smoothed Gaussian mixture compatible with Theorem~\ref{thm:S1}) whose two phases differ in intensive static pair weight $S_0(b^{(1)}) - S_0(b^{(2)}) = \Delta s_0 \neq 0$ and in intensive dynamic slope $V^{-1}(R'_{b^{(1)}}(0) - R'_{b^{(2)}}(0)) = \delta\bar{a} \cdot (\Omega/\tau)^2 \neq 0$,
+For any synthetic bimodal static distribution $p_0 = \frac{1}{2}\delta_{b^{(1)}} + \frac{1}{2}\delta_{b^{(2)}}$ whose two phases differ in intensive static pair weight $S_0(b^{(1)}) - S_0(b^{(2)}) = \Delta s_0 \neq 0$ and in intensive dynamic slope $V^{-1}(R'_{b^{(1)}}(0) - R'_{b^{(2)}}(0)) = \delta\bar{a} \cdot (\Omega/\tau)^2 \neq 0$,
 \begin{equation}
-\Cov_0\!\left(S_0(b_0),\; R'_{b_0}(0)\right) = \frac{1}{4}\Delta s_0\,\delta\bar{a}\cdot V\left(\frac{\Omega}{\tau}\right)^2 = \Theta\!\left(V\left(\frac{\Omega}{\tau}\right)^2\right),
+\Cov_0\!\left(S_0(b_0),\; R'_{b_0}(0)\right) = \frac{1}{4}\Delta s_0\,\delta\bar{a}\cdot V\left(\frac{\Omega}{\tau}\right)^2.
 \label{eq:O2_cov}
 \end{equation}
-diverging linearly with the volume $V$.
+Its magnitude is $\Theta(V(\Omega/\tau)^2)$ if $|\Delta s_0\,\delta\bar{a}|$ is bounded above and away from zero as $V$ grows. A narrow Gaussian smoothing approximates the two-point covariance in the zero-width limit at fixed volume, not by exact equality at positive width. This construction tests what the average response bound in Eq.~\eqref{eq:S1} can exclude; it does not assert that the synthetic distribution satisfies the full Fisher identity or is the actual Holstein marginal.
 \end{proposition}
 \begin{proof}
 Differentiating $S_s = \E_0[S_s(b_0) R_{b_0}(s)] / \E_0[R_{b_0}(s)]$ at $s=0$ with $R_{b_0}(0) = 1$ yields \eqref{eq:O2_id}, and evaluating the covariance on an equal-weight two-point distribution directly yields \eqref{eq:O2_cov}.
 \end{proof}
+\begin{remark}[Obstruction O3 (conditional obstruction / open gap): Resummed $p_{\dyn}$ mismatch and $(t,U)$-blindness]
+\label{rem:O3}
+Unlike Proposition~\ref{prop:O1}, the two barriers below represent an open technical gap and a conditional obstruction rather than an unconditional proof of failure. If one avoids expanding $P_s$ and works directly under the resummed exact dynamic marginal $p_{\dyn}(b_0) = P_{s=1}(b_0)$ via Theorem~\ref{thm:S2}, two obstacles remain:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \emph{Open gap:} Theorem~\ref{thm:S2} bounds $\E_{\dyn}[\chi_{b_0}^{\cond}] \preceq U^{-1} I$. The pointwise bounds \eqref{eq:W2_pointwise} and \eqref{eq:C1_pointwise} use the bare static response $\chi_{b_0}$. Applying those bounds under $p_{\dyn}$ would require control of $\E_{\dyn}[\chi_{b_0}]$ or its diagonal entries, respectively. It remains open whether the dressed response can provide that control when dynamic phonons alter the electronic spectrum.
+\item \emph{Conditional obstruction:} The annealed one-contraction bound \eqref{eq:C1_annealed} is $C_1^{\phys}(\Omega/\tau)^2$, with $C_1^{\phys}\approx0.04651$ independent of $(t,U)$. The pointwise bound at $b_0=0$ is instead \eqref{eq:C1_pointwise}. A global inequality $S_\Omega\le1+\varepsilon(\Omega/\tau)S_\Omega$ would rule out divergent $S_\Omega$ at temperatures where $\varepsilon(\Omega/\tau)<1$. It would therefore conflict with the expected but unproved finite-temperature pairing at intermediate or strong coupling if it gave a coefficient below one in that pairing regime. The first-order bound does not determine the multi-contraction dependence on $(t,U)$.
+\end{enumerate}
+In the ultra-dilute or filled-band example $|\mu| > 4t + U + c\,\tau\log(1/\tau)$, a thermal empty- or full-band estimate with error $O(e^{-\beta\Delta_{\mathrm{band}}})$ would give the trivial bound $S_\Omega \le 1 + O(e^{-\beta\Delta_{\mathrm{band}}})$ if it controls the correction to the structure factor uniformly in volume. No such estimate is proved here.
+\end{remark}
+
+\section{Numerical diagnostics and domain-wall heuristic}
+\label{app:diagnostics}
+
+In the supplement's $24\times 24$ torus check at $t=1.0, \mu=0.3$, $\frac{\tau}{V}\|\partial_{\mathbf{1}}^2 Q_0\|_{\HS}^2$ rises from $0.199$ to $9.527$ as $\tau$ drops from $0.2$ to $0.025$. On a 3-site triangle ($t=1$, $\mu=1$, two degenerate zero modes at $b_0=0$), with $b_0=\tau(0.8,-1.5,0.7)$ and $\Omega/\tau=0.2$, the numerical diagnostic $\tau|\partial_{b_{0,0}}\Delta S^{(1)}(b_0)|^2$ is consistent with $\Theta(\tau^{-3})$ growth. These checks concern routes requiring uniform pointwise derivative estimates; they do not estimate $\tau\E_0|\partial_{b_0}\Delta S^{(1)}|^2$ or exclude every cancellation-preserving interpolation.
+
+\subsection{Metallic domain walls near coexistence}
+To test how local metallic response can coexist with a small volume average, consider a square torus $(\Z/L\Z)^2$ ($V=L^2$) with a model domain wall. The static field is $b_{0,x}=0$ in a strip of width $O(1)$ and length $L$, and $b_{0,x}=\pm\Delta_{\mathrm{CDW}}(-1)^{x_1+x_2}$ in the two antiphase gapped CDW domains, with $\Delta_{\mathrm{CDW}}\sim U$. The calculation prescribes this field rather than sampling it from $p_0$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \emph{Static response.} The antiphase CDW bulk has gap $\Delta_{\mathrm{CDW}}$ and exponentially small thermally broadened near-Fermi weight, while the wall hosts $O(L)$ quasi-one-dimensional states with local density of states $\rho_{\mathrm{wall}}(0)\sim1/t$. The estimated volume-averaged wall contribution is $O(\tau/(Lt))$, small compared with $\tau/U$ for $L\gg U/t$. An array at separation $\xi_{\mathrm{wall}}$ would contribute $O(\tau/(\xi_{\mathrm{wall}}t))$ under the same density-of-states estimate: spacing of order $U/t$ can give the scale $\tau/U$, whereas spacing of order $U/\tau$ gives $O(\tau^2/(Ut))$. On a $20\times20$ torus at $t=1.0$, $\Delta_{\mathrm{CDW}}=2.0$, $\tau=0.05$, the numerical local diagonal compressibility on the wall is $8.68\times$ the bulk value; the volume average is $0.1228<0.5=U^{-1}$ for $U=2$.
+\item \emph{Dynamic coherence (heuristic).} If the true measure had macroscopic coexistence between metallic or wall configurations and gapped CDW bulk configurations with order-one scaled contrasts as in Proposition~\ref{prop:O2}, the unresummed $P_s$ expansion could have a covariance of order $V(\Omega/\tau)^2$. The synthetic example does not show that this happens. In a picture with isolated quasi-one-dimensional walls, two-dimensional pairing coherence at $T\gg\Omega$ would need transverse Josephson coupling. The heuristic estimate $J_\perp\propto\exp(-\xi_{\mathrm{wall}}/\xi_{\mathrm{bulk}})$ suppresses that coupling when the wall spacing is large compared with the bulk decay length $\xi_{\mathrm{bulk}}$, for example if $\xi_{\mathrm{wall}}\sim U/\tau$. At spacing $O(1)$ and $\tau\lesssim U$, a conventional two-dimensional metal, if recovered at weak coupling, could instead have an Eliashberg scale $T_c\sim\Omega e^{-c/\lambda}$. Neither picture establishes a counterexample to a linear ceiling.
+\end{enumerate}
 
 \section*{Supporting material}
 
@@ -544,6 +556,10 @@ This preprint has not been peer reviewed.
 
 No external data set is used anywhere in this work. Every constant and finite-lattice diagnostic quoted in this preprint is reproduced by the standalone verification suite in \texttt{SUPPLEMENT/replay.py}, accompanied by \texttt{SUPPLEMENT/README.md} and \texttt{SUPPLEMENT/MANIFEST.sha256}.
 
+\clearpage
+\begingroup
+\footnotesize
 \bibliographystyle{plain}
 \bibliography{refs}
+\endgroup
 \end{document}

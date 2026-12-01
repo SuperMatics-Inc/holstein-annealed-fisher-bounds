@@ -1,0 +1,6 @@
+# Local build logs and review renders are generated; source figures remain tracked in paper/figures/.
+paper/*.log
+paper/*.blg
+paper/_readable/
+paper/_build/
+/_readable/
